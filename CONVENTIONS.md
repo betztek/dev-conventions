@@ -78,12 +78,13 @@ audits for unmerged work from this session.
 - PR into the default branch for every change. Never push to it directly.
 - **Claude merges after I approve** in chat ("merge #12"). Merge commit, not
   squash or rebase: history stays honest and baseline branches stay valid.
-- **Required check must be green on the PR's current head before any merge.**
-  Private repos on the free GitHub plan don't enforce rulesets, so Claude
-  enforces it. Pending counts as not green. I override only by naming the
-  failure; the reason goes in the merge commit.
-- Use one aggregate CI job (`ci-ok`) as the single required check, so adding a
-  matrix leg doesn't change what "green" means.
+- **If the repo has CI, its required check must be green on the PR's current
+  head before any merge.** Private repos on the free GitHub plan don't enforce
+  rulesets, so Claude enforces it. Pending counts as not green. I override
+  only by naming the failure; the reason goes in the merge commit. Repos
+  without CI (docs, notes, config records) skip this; my approval is the gate.
+- When a repo has CI, use one aggregate job (`ci-ok`) as the single required
+  check, so adding a matrix leg doesn't change what "green" means.
 - Commits keep the `Claude-Session:` trailer. `wrap-session` uses it to tell
   this session's branches from others'.
 - Cloud-session limits: can't delete remote branches or push tags. I delete
