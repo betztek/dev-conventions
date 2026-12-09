@@ -15,6 +15,7 @@ First draft: `CONVENTIONS.md`, `template/`, `skills/wrap-session/`, from the
 - [ ] Add a `CLAUDE.md` for this repo once the conventions settle.
 - [ ] Try the template on the next new repo; fix what doesn't fit.
 
+- [ ] Repos whose `CLAUDE.md` merges locally (merge, then push the default branch) bypass branch auto-delete: switch them to merging through the PR when each is next active.
 - [ ] Hooks for the never-ever rules, in the template: refuse `git push` to `main` and destructive git (adapt agentic-sdlc's `git-denylist.sh`, MIT); refuse `gh pr merge` unless `ci-ok` is green on the head. Each with an allowed and a refused test case.
 - [ ] Bring older repos' `CLAUDE.md` files in line when each is next active: 200-line budget, no architecture tours, reference material into `.claude/rules/`.
 

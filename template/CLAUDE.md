@@ -12,7 +12,10 @@ Conventions: betztek/dev-conventions `CONVENTIONS.md`. This file wins where they
    Report each, with its `ci-ok` state on the current head once CI exists, before
    other work.
    Never merge one without the owner's ask.
-3. Propose the next step from STATUS.
+3. Repo hygiene: `gh api repos/betztek/<repo> --jq .delete_branch_on_merge` must be
+   `true`. List branches with commits not on `main` and no open PR (stranded work).
+   Report either in "Needs you"; don't touch other sessions' branches.
+4. Propose the next step from STATUS.
 
 ## Commands
 
@@ -56,6 +59,8 @@ All checks pass before a commit.
   naming the failure; record the reason in the merge commit. Until then, the
   owner's approval is the only gate.
 - Keep the `Claude-Session:` commit trailer.
+- Merge through the PR (`gh api repos/betztek/<repo>/pulls/<n>/merge`), never locally.
+  Afterwards confirm GitHub deleted the head branch; report it if not.
 - Cloud sessions can't delete remote branches or push tags.
 
 ## Status

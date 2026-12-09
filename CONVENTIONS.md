@@ -93,8 +93,23 @@ audits for unmerged work from this session.
   `CLAUDE.md` → Commands.
 - Commits keep the `Claude-Session:` trailer. `wrap-session` uses it to tell
   this session's branches from others'.
-- Cloud-session limits: can't delete remote branches or push tags. I delete
-  merged branches on GitHub; use branches instead of tags for baselines.
+- **Merge through the PR on GitHub** (`gh api …/pulls/<n>/merge`), never by
+  merging locally and pushing the default branch. Only a PR merge triggers
+  GitHub's branch auto-delete.
+- **Repo setting "Automatically delete head branches" stays on.** Cloud
+  sessions can't delete remote branches, so this is the only cleanup that
+  happens without me. Session start checks it; if it's off, Claude puts it in
+  "Needs you". The one reason to turn it off: a long-lived branch that serves
+  as a PR head again and again. Don't use branches that way; GitHub's
+  "Restore branch" button undoes an unwanted delete anyway.
+- **After a merge, confirm the head branch is gone.** If it's still there,
+  report it.
+- **Branch hygiene at session start:** a branch with commits not on the
+  default branch and no open PR is stranded work. Report it; never act on
+  another session's branch. Branches already fully merged are clutter, listed
+  once for me to delete on GitHub.
+- Cloud-session limits: can't delete remote branches or push tags. Use
+  branches instead of tags for baselines.
 
 ## 5. Checks, and where rules live
 
