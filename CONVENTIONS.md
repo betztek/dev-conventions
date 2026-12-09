@@ -85,6 +85,12 @@ audits for unmerged work from this session.
   without CI (docs, notes, config records) skip this; my approval is the gate.
 - When a repo has CI, use one aggregate job (`ci-ok`) as the single required
   check, so adding a matrix leg doesn't change what "green" means.
+- **The template's merge rule switches on by itself** when a `ci-ok` job
+  appears in `.github/workflows/`, so nothing needs remembering later.
+- **Add CI when** the repo has tests or a linter worth running on every PR,
+  another repo or a deploy depends on it, or more than one session works on
+  it at a time. The PR that adds CI also adds the check commands to
+  `CLAUDE.md` → Commands.
 - Commits keep the `Claude-Session:` trailer. `wrap-session` uses it to tell
   this session's branches from others'.
 - Cloud-session limits: can't delete remote branches or push tags. I delete

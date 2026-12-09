@@ -9,7 +9,7 @@ Conventions: betztek/dev-conventions `CONVENTIONS.md`. This file wins where they
 
 1. `git pull`. Read `docs/STATUS.md`.
 2. List open PRs: `gh api 'repos/betztek/<repo>/pulls?state=open' --jq '.[]|[.number,.title]|@tsv'`.
-   Report each, with its `ci-ok` state on the current head if the repo has CI, before
+   Report each, with its `ci-ok` state on the current head once CI exists, before
    other work.
    Never merge one without the owner's ask.
 3. Propose the next step from STATUS.
@@ -51,9 +51,10 @@ All checks pass before a commit.
 
 - One branch per session; PR into `main`. Never push to `main`.
 - Claude merges after the owner approves, with a merge commit, never squash.
-  <If the repo has CI:> only with `ci-ok` green on the PR's **current head**
-  (pending is not green). The owner overrides only by naming the failure; record
-  the reason in the merge commit. <Delete this sentence if the repo has no CI.>
+- Once `.github/workflows/` defines a `ci-ok` job, merge only with `ci-ok` green on
+  the PR's **current head** (pending is not green). The owner overrides only by
+  naming the failure; record the reason in the merge commit. Until then, the
+  owner's approval is the only gate.
 - Keep the `Claude-Session:` commit trailer.
 - Cloud sessions can't delete remote branches or push tags.
 
