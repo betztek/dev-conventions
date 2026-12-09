@@ -12,14 +12,14 @@ Goal: the next session (possibly a fresh cloud VM with no conversation history) 
 3. **Update the notes file.** Mark finished items done or remove them. Add new open items. Add a short "Next session" block: current state, next 1–3 steps, dead ends tried and why they failed. Keep it terse and written for Claude.
    **Skip this step when nothing material changed** since the notes were last written. Merged PRs, PR state, and other facts git history already shows are not material. Then the wrap-up makes no notes commit and no PR, and the reply says the notes are current. Otherwise every wrap-up after a merge would open a PR just to record that merge.
 4. **CLAUDE.md.** Propose edits only for durable rules learned this session (commands, gotchas, conventions). Never put status or task lists in CLAUDE.md.
-5. **Git.** Check `git status` and unpushed commits. Commit the notes file and any other uncommitted work on the current branch and push it — in cloud sessions anything not pushed is lost when the VM is reclaimed. Do not merge to the default branch; open or update a PR and wait for the user's approval.
+5. **Git.** Check `git status` and unpushed commits. Commit the notes file and any other uncommitted work on the current branch and push it — in cloud sessions anything not pushed is lost when the VM is reclaimed. Do not merge to the default branch. If the branch has no PR yet, open one: a draft if the work is unfinished. If the work is finished and its checks pass, mark a draft ready (`gh api -X POST repos/<owner>/<repo>/pulls/<n>/ccr/ready_for_review`) and wait for the user's approval. Unfinished work stays draft; say in the notes file what's left.
 6. **Unmerged-work audit.** Run this last, after step 5's pushes, in every repo this session touched.
 
    **Scope: this session's branches only** — branches this session created or committed to. Identify them from the session's own history. If that is unclear (e.g. after context compaction), a branch is this session's if its unmerged commits carry this session's `Claude-Session:` trailer: `git log --oneline origin/<default>..origin/<branch> --grep '<session id>'`. Every other branch belongs to another session or to the user: never commit to it, push it, rebase it, or open, close or edit a PR for it — another session may still be working on it.
 
    - `git fetch origin` and find the default branch.
    - For each of this session's branches: `git log --oneline origin/<default>..origin/<branch>`. Any output = unmerged work.
-   - Its PR: `gh api 'repos/<owner>/<repo>/pulls?state=open&head=<owner>:<branch>' --jq '.[]|[.number,.title,.head.sha]|@tsv'`.
+   - Its PR: `gh api 'repos/<owner>/<repo>/pulls?state=open&head=<owner>:<branch>' --jq '.[]|[.number,.title,.head.sha,(if .draft then "draft" else "ready" end)]|@tsv'`. Report draft or ready.
    - Use `gh api` (REST) throughout: `gh pr …` commands go through GraphQL, which cloud sessions refuse.
    - For each such PR, check its **current head**, not an earlier run:
      - Checks: `gh api repos/<owner>/<repo>/commits/<head sha>/check-runs --jq '.check_runs[]|[.name,.status,.conclusion]|@tsv'`. Report the required one (`ci-ok` where it exists). Pending is not green; report it as pending. No check runs: say "no CI".

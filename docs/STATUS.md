@@ -13,9 +13,6 @@ for the other. Tested twice on this repo's wrap-ups (2026-12-09).
 
 1. Hooks for the never-ever rules (below): the first item that enforces
    instead of describes.
-2. Decide whether "open a draft PR when work starts" becomes a convention
-   (suggested 2026-12-09, from agentic-sdlc; owner hasn't decided). It keeps
-   in-progress branches visible and out of the stranded-work check.
 
 ## Next
 
@@ -48,3 +45,4 @@ for the other. Tested twice on this repo's wrap-ups (2026-12-09).
 - 2026-12-09 Branch hygiene rules (PR #2).
 - 2026-12-09 `wrap-session` audit switched to `gh api` REST (PR #3); tested on a second wrap-up, account skill synced.
 - 2026-12-09 `wrap-session` skips the notes update when nothing material changed (found on the second test run).
+- 2026-12-09 Draft PR after the first pushed commit; ready = needs owner (owner decision). Tested: this change's own PR was opened as a draft, marked ready via the REST endpoint, then merged.
