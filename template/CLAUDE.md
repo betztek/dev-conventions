@@ -53,6 +53,13 @@ All checks pass before a commit.
 ## Git
 
 - One branch per session; PR into `main`. Never push to `main`.
+- After the first pushed commit, open a draft PR: `gh api repos/betztek/<repo>/pulls
+  -f title=<intent> -f head=<branch> -f base=main -f body=<done when + proof command>
+  -F draft=true`. A one-commit change gets a normal PR instead.
+- Done and checks pass: mark it ready (`gh api -X POST
+  repos/betztek/<repo>/pulls/<n>/ccr/ready_for_review`) and ask the owner to approve.
+  Abandoned: `gh api -X PATCH repos/betztek/<repo>/pulls/<n> -f state=closed`, with
+  a one-line reason as a comment.
 - Claude merges after the owner approves, with a merge commit, never squash.
 - Once `.github/workflows/` defines a `ci-ok` job, merge only with `ci-ok` green on
   the PR's **current head** (pending is not green). The owner overrides only by

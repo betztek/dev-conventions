@@ -66,12 +66,20 @@ section). Leave them; use `docs/STATUS.md` for new repos.
 
 - One branch per session, `claude/<topic>` or the branch the session assigns.
 - Commit small and often; push after every commit or two.
+- **Open a draft PR right after the first pushed commit.** Title = intent;
+  body = "done when" and the command that proves it. In-progress work is then
+  visible to every session and on my phone, even if the session dies before
+  wrap-up. Exception: a change that fits in one commit gets a normal PR.
+- **Draft means in progress; ready means it needs me.** When the work is done
+  and its checks pass, Claude marks the PR ready and asks for approval.
+  Abandoned work: close the draft with a one-line reason.
 - Answers I give that matter later go into a file in the same session (notes
   file, ledger, rulebook), marked `(owner, YYYY-MM-DD)`.
 
 **End:** say "wrap up". The `wrap-session` skill (`skills/wrap-session/`)
-updates the status file, proposes durable `CLAUDE.md` edits, pushes, and
-audits for unmerged work from this session.
+updates the status file, proposes durable `CLAUDE.md` edits, pushes, marks
+finished PRs ready (unfinished ones stay draft), and audits for unmerged work
+from this session.
 
 ## 4. Git and merging
 
