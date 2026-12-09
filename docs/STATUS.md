@@ -5,9 +5,9 @@ Updated: 2026-12-09
 ## Now
 
 `CONVENTIONS.md`, `template/` and `skills/wrap-session/` are on `main`
-(PR #1 squash-merged, PR #2 branch hygiene merged). The account-level
-`wrap-session` skill matches `skills/wrap-session/SKILL.md` (checked
-2026-12-09). First real use of `wrap-session` was this repo's wrap-up.
+(PRs #1–#4). The account-level `wrap-session` skill must match
+`skills/wrap-session/SKILL.md`; after changing one, propose the same edit
+for the other. Tested twice on this repo's wrap-ups (2026-12-09).
 
 ## Next session
 
@@ -46,3 +46,5 @@ Updated: 2026-12-09
 - 2026-12-09 Owner review: A, C, D approved; B amended (CI gate only once a repo has `ci-ok`). Repo made public. Private repo names removed.
 - 2026-12-09 Account `wrap-session` skill synced (step 1 prefers `docs/STATUS.md`).
 - 2026-12-09 Branch hygiene rules (PR #2).
+- 2026-12-09 `wrap-session` audit switched to `gh api` REST (PR #3); tested on a second wrap-up, account skill synced.
+- 2026-12-09 `wrap-session` skips the notes update when nothing material changed (found on the second test run).
