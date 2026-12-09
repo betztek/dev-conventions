@@ -70,4 +70,5 @@ item updates it in the same commit. No status in this file.
 
 ## Environment quirks
 
+- `gh pr …` and other GraphQL `gh` commands are refused in cloud sessions. Use `gh api repos/betztek/<repo>/…` (REST).
 - <Append when found: reachable/blocked hosts, installed tools, things that fail.>

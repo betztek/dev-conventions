@@ -18,13 +18,14 @@ Goal: the next session (possibly a fresh cloud VM with no conversation history) 
 
    - `git fetch origin` and find the default branch.
    - For each of this session's branches: `git log --oneline origin/<default>..origin/<branch>`. Any output = unmerged work.
-   - Its PR: `gh pr list -R <owner>/<repo> --head <branch> --state open --json number,title`.
+   - Its PR: `gh api 'repos/<owner>/<repo>/pulls?state=open&head=<owner>:<branch>' --jq '.[]|[.number,.title,.head.sha]|@tsv'`.
+   - Use `gh api` (REST) throughout: `gh pr …` commands go through GraphQL, which cloud sessions refuse.
    - For each such PR, check its **current head**, not an earlier run:
-     - Required checks: `gh pr checks <n> -R <owner>/<repo> --required`. Pending is not green; report it as pending.
-     - Mergeability: `gh pr view <n> -R <owner>/<repo> --json mergeable,mergeStateStatus`. GitHub computes this lazily: if it returns UNKNOWN, wait a few seconds and query once more; if still UNKNOWN, report it as unknown rather than guessing.
+     - Checks: `gh api repos/<owner>/<repo>/commits/<head sha>/check-runs --jq '.check_runs[]|[.name,.status,.conclusion]|@tsv'`. Report the required one (`ci-ok` where it exists). Pending is not green; report it as pending. No check runs: say "no CI".
+     - Mergeability: `gh api repos/<owner>/<repo>/pulls/<n> --jq '[.mergeable,.mergeable_state]|@tsv'`. GitHub computes this lazily: if `mergeable` is null, wait a few seconds and query once more; if still null, report it as unknown rather than guessing.
    - One of this session's branches with unmerged commits and **no open PR** is the dangerous case: open a PR for it (or ask the user whether to drop it). Never leave it silent.
    - Local commits never pushed: `git log --branches --not --remotes --oneline`. On a shared machine or worktrees this can include other sessions' branches: push only this session's.
-   - Other sessions' open PRs, read-only: `gh pr list -R <owner>/<repo> --state open --json number,title,headRefName`, minus this session's. No check or merge queries, no action.
+   - Other sessions' open PRs, read-only: `gh api 'repos/<owner>/<repo>/pulls?state=open' --jq '.[]|[.number,.title,.head.ref]|@tsv'`, minus this session's. No check or merge queries, no action.
 7. **Reply.** Start with an **Unmerged** section, before anything else, covering this session's branches only:
    - one line per PR/branch: repo, PR number (or "no PR"), title, check state, conflicts, what merging it delivers;
    - or the literal line **"Nothing unmerged."** when the audit found nothing. Never omit this section.
