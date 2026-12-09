@@ -1,7 +1,7 @@
 # How I set up and run agent dev repos
 
-Written for me and for Claude. Distilled from what already works in rc-config,
-edgetx-lint, cnc-macro-test, mill-squaring-macros and monarch-config (Dec 2026).
+Written for me and for Claude. Distilled from what already works in my repos
+(Dec 2026).
 `template/` holds the files to copy into a new repo.
 
 ## 1. Mobile first
@@ -58,7 +58,7 @@ section). Leave them; use `docs/STATUS.md` for new repos.
 2. List open PRs and their required-check state. Report any before starting
    other work; a PR waiting for my approval can be the only place some work
    shows up.
-3. Repo-specific checks (e.g. monarch-config diffs live state against the last
+3. Repo-specific checks (e.g. a config-record repo diffs live state against the last
    snapshot and logs external changes first).
 4. Propose the next step.
 

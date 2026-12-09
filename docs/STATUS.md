@@ -5,8 +5,7 @@ Updated: 2026-12-09
 ## Now
 
 First draft: `CONVENTIONS.md`, `template/`, `skills/wrap-session/`, from the
-CLAUDE.md files of rc-config, edgetx-lint, cnc-macro-test,
-mill-squaring-macros, monarch-config and machinistcalc.
+`CLAUDE.md` files of my existing repos.
 
 ## Next
 
@@ -15,10 +14,9 @@ mill-squaring-macros, monarch-config and machinistcalc.
 - [ ] Sync the `wrap-session` change (step 1 now prefers `docs/STATUS.md`) to the account-level skill (proposed 2026-12-09; owner saves it).
 - [ ] Add a `CLAUDE.md` for this repo once the conventions settle.
 - [ ] Try the template on the next new repo; fix what doesn't fit.
-- [ ] machinistcalc's `CLAUDE.md` predates these conventions (fixed commit footer, plans/ dir, custom agents). Bring it in line when that repo is next active.
 
 - [ ] Hooks for the never-ever rules, in the template: refuse `git push` to `main` and destructive git (adapt agentic-sdlc's `git-denylist.sh`, MIT); refuse `gh pr merge` unless `ci-ok` is green on the head. Each with an allowed and a refused test case.
-- [ ] Trim the long `CLAUDE.md` files against the 200-line, no-architecture-tour rule: machinistcalc (217), mill-squaring-macros (139, mostly reference that fits `.claude/rules/`).
+- [ ] Bring older repos' `CLAUDE.md` files in line when each is next active: 200-line budget, no architecture tours, reference material into `.claude/rules/`.
 
 ## Later / maybe
 
