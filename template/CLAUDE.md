@@ -1,0 +1,68 @@
+# <repo>: notes for Claude
+
+<One line: what this repo is.>
+<One line: what a mistake here costs, e.g. "Mistakes here crash machines. Be conservative.">
+
+Conventions: betztek/dev-conventions `CONVENTIONS.md`. This file wins where they differ.
+
+## Session start
+
+1. `git pull`. Read `docs/STATUS.md`.
+2. List open PRs: `gh api 'repos/betztek/<repo>/pulls?state=open' --jq '.[]|[.number,.title]|@tsv'`.
+   Report each, with its `ci-ok` state on the current head once CI exists, before
+   other work.
+   Never merge one without the owner's ask.
+3. Propose the next step from STATUS.
+
+## Commands
+
+```
+<install>   # the SessionStart hook does this
+<test>
+<lint>
+```
+
+All checks pass before a commit.
+
+## Hard rules
+
+- <The few rules that prevent real damage. Delete this section if there are none.>
+
+## Working rules
+
+- The owner works from a phone. Claude runs every command and does all git work.
+  Replies open with a numbered "Needs you" list when the owner must act. Ask for
+  approvals as short yes/no lists; letter sets of proposals (A, B, C).
+- Before starting a task, state its "done when" and the command that proves it.
+  Report the command and its output as evidence.
+- Anything only the owner can do goes in `docs/STATUS.md` → Owner, with steps.
+- Red-green TDD for logic with a checkable answer: one failing test, see it fail
+  for the right reason, least code to pass, refactor, commit at green. Exceptions
+  (spikes, data tables, docs) are stated in the commit.
+- Expected test values come from sources (standards, manuals, measured results),
+  never from the code's own output.
+- Never guess a requirement or external behavior. Cite the source or mark it assumed.
+- Owner answers that matter later go into a file, marked `(owner, YYYY-MM-DD)`.
+- Blocked network request: report the domain and reason; ask the owner to allowlist
+  it. No mirrors or vendored copies.
+- Units in docs: imperial with metric in parentheses. Never in code blocks or G-code.
+
+## Git
+
+- One branch per session; PR into `main`. Never push to `main`.
+- Claude merges after the owner approves, with a merge commit, never squash.
+- Once `.github/workflows/` defines a `ci-ok` job, merge only with `ci-ok` green on
+  the PR's **current head** (pending is not green). The owner overrides only by
+  naming the failure; record the reason in the merge commit. Until then, the
+  owner's approval is the only gate.
+- Keep the `Claude-Session:` commit trailer.
+- Cloud sessions can't delete remote branches or push tags.
+
+## Status
+
+`docs/STATUS.md` is the only task list. Any commit that finishes or advances an
+item updates it in the same commit. No status in this file.
+
+## Environment quirks
+
+- <Append when found: reachable/blocked hosts, installed tools, things that fail.>

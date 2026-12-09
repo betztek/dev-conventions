@@ -1,0 +1,211 @@
+# How I set up and run agent dev repos
+
+Written for me and for Claude. Distilled from what already works in my repos
+(Dec 2026).
+`template/` holds the files to copy into a new repo.
+
+## 1. Mobile first
+
+I work mostly from a phone, in cloud sessions (claude.ai/code). Everything
+follows from that.
+
+- **Claude runs every command and does all git work.** I don't edit files, open
+  PRs or resolve conflicts. Files I need to hand over (SD cards, control
+  backups, exports) arrive as zips attached to the session.
+- **Approvals are short.** Replies open with a numbered **Needs you** list when
+  I have to act or decide, then the rest. Ask as yes/no; letter sets of
+  proposals (A, B, C) so I can answer "A yes, B no".
+- **Lead with the answer.** On a phone: tables of 4 columns or fewer, no raw
+  ids in chat, confidence as a % when inferring.
+- **Anything only I can do** (web-UI-only settings, bench checks, machine
+  tests) goes in the status file under "Owner", with click-path steps. Not just
+  in chat.
+- **Cloud sessions forget.** A fresh VM sees only what's pushed. Unpushed work
+  is lost. User-level `~/.claude` config doesn't reach cloud sessions; repo
+  files and account-level skills do.
+
+## 2. Repo layout
+
+| File | Holds | Doesn't hold |
+|---|---|---|
+| `CLAUDE.md` | Durable rules: risk, commands, hard rules, git, environment quirks | Status, task lists, history |
+| `.claude/rules/*.md` | Long reference loaded on demand (variable maps, schemas, parameter tables) | Rules Claude needs every session |
+| `docs/STATUS.md` | The **only** task list: current state, next steps, blocked, owner-only items | Rules |
+| `README.md` | What it is, for humans | Agent instructions |
+| `PRIVATE-CONTENT.md` | Register of third-party/copyrighted files (manuals, vendor code) | Only needed in repos that hold such files |
+
+**`CLAUDE.md` holds only what Claude can't work out from the repo:** the
+check commands, misleading spots in the code, decisions that aren't written
+anywhere else, and anything I've had to correct twice. No architecture tours
+or file-layout descriptions; Claude reads the code. Budget: 200 lines
+(Anthropic's guidance; Chris's `context-budget` hook warns at the same
+number). Plain wording, no IMPORTANT or capitals: current models follow a
+plain line, and emphasis makes them over-apply it. Run `/doctor prompt-audit`
+now and then to catch stale or contradictory lines.
+
+Reference material goes in `.claude/rules/`. A rule that only matters in one
+part of the tree gets a `paths:` frontmatter filter so it loads only there.
+Repeatable procedures go in skills, not `CLAUDE.md`.
+
+Existing repos use other names (`HANDOFF.md`, `TODO.md`, README "Status"
+section). Leave them; use `docs/STATUS.md` for new repos.
+
+## 3. Session lifecycle
+
+**Start** (in `CLAUDE.md`, so every session does it):
+
+1. `git pull`. Read `docs/STATUS.md`.
+2. List open PRs and their required-check state. Report any before starting
+   other work; a PR waiting for my approval can be the only place some work
+   shows up.
+3. Repo-specific checks (e.g. a config-record repo diffs live state against the last
+   snapshot and logs external changes first).
+4. Propose the next step.
+
+**During:**
+
+- One branch per session, `claude/<topic>` or the branch the session assigns.
+- Commit small and often; push after every commit or two.
+- Answers I give that matter later go into a file in the same session (notes
+  file, ledger, rulebook), marked `(owner, YYYY-MM-DD)`.
+
+**End:** say "wrap up". The `wrap-session` skill (`skills/wrap-session/`)
+updates the status file, proposes durable `CLAUDE.md` edits, pushes, and
+audits for unmerged work from this session.
+
+## 4. Git and merging
+
+- PR into the default branch for every change. Never push to it directly.
+- **Claude merges after I approve** in chat ("merge #12"). Merge commit, not
+  squash or rebase: history stays honest and baseline branches stay valid.
+- **If the repo has CI, its required check must be green on the PR's current
+  head before any merge.** Private repos on the free GitHub plan don't enforce
+  rulesets, so Claude enforces it. Pending counts as not green. I override
+  only by naming the failure; the reason goes in the merge commit. Repos
+  without CI (docs, notes, config records) skip this; my approval is the gate.
+- When a repo has CI, use one aggregate job (`ci-ok`) as the single required
+  check, so adding a matrix leg doesn't change what "green" means.
+- **The template's merge rule switches on by itself** when a `ci-ok` job
+  appears in `.github/workflows/`, so nothing needs remembering later.
+- **Add CI when** the repo has tests or a linter worth running on every PR,
+  another repo or a deploy depends on it, or more than one session works on
+  it at a time. The PR that adds CI also adds the check commands to
+  `CLAUDE.md` → Commands.
+- Commits keep the `Claude-Session:` trailer. `wrap-session` uses it to tell
+  this session's branches from others'.
+- Cloud-session limits: can't delete remote branches or push tags. I delete
+  merged branches on GitHub; use branches instead of tags for baselines.
+
+## 5. Checks, and where rules live
+
+**Every task needs a check before it starts:** an outcome, a "done when", and
+a command that comes back pass or fail. No check, not ready (Chris's "oracle"
+rule). With a check, Claude can close the loop itself instead of me being the
+test suite. Reports end with evidence: the command run and its output, not
+"tests pass".
+
+**Put each rule at the cheapest level that reliably holds**, highest first
+when a mistake would be expensive:
+
+| Level | Holds | Use for |
+|---|---|---|
+| Design, types | Always | Make the wrong thing impossible to write |
+| Hook / deny rule | Always, locally | Never-ever rules: no push to `main`, no destructive git, no reads of secrets |
+| CI check (`ci-ok`) | Always, every PR | Tests, lint, generated docs up to date, `CLAUDE.md` budget |
+| `CLAUDE.md` / skill | Almost always | Judgment calls, conventions with exceptions |
+| Review | Sampled | Over-testing, bloat, simplicity |
+
+If a `CLAUDE.md` line keeps getting missed, it either belongs in a hook or the
+file is too long. A mistake corrected twice gets fixed at the highest level
+that works, not with another line of prose (Chris's `correct` skill).
+
+**Fresh-eyes review.** For risky diffs, ask for a review by a subagent that
+hasn't seen the conversation, against the spec, and say "skip style": a
+reviewer asked to find problems always finds something, and fixing every
+nitpick adds bloat.
+
+## 6. Red-green TDD, where it fits
+
+**Use it for** logic with a checkable answer: parsers, interpreters, calculators,
+linters, data transforms, anything where a wrong answer costs money or
+hardware.
+
+1. Write one failing test. Run it and see it fail **for the expected reason**.
+2. Write the least code that passes. Run it green.
+3. Refactor. Commit at green.
+4. A test that passes on first run proves nothing: break the code once on
+   purpose to see it fail.
+
+Never write the implementation and its tests in the same step.
+
+**Skip it for** (and say so in the commit): throwaway spikes (delete and
+rebuild test-first if kept), pure data tables (cover with a schema test
+written first), docs, config mirrors, UI layout.
+
+**Test against sources, not against the code.** Expected values come from
+published standards, manuals or measured results, never from running the code
+and pasting its output.
+
+## 7. Sources and safety
+
+- **Never guess** a requirement or an external behavior (control semantics,
+  firmware quirks, API limits). Cite the manual section or source, or mark it
+  **assumed**. Where it matters, keep a ledger of verified vs assumed; only I
+  promote assumed to verified.
+- **Fail closed.** Unknown input is a located error, not a pass-through.
+- **Say what's missing** in generated docs: `> [!warning] Missing: …`.
+- **Say what a mistake costs** in the first lines of `CLAUDE.md` ("Mistakes
+  here crash planes"), so the level of caution is set before anything else.
+- Passing tests never replace a prove-out on the machine or a bench check.
+  READMEs say so.
+
+## 8. Private and third-party content
+
+- Repos holding manuals, vendor macros or other third-party files stay private
+  and list those files in `PRIVATE-CONTENT.md`, updated in the same commit
+  that adds one.
+- Before a repo goes public: fresh repo without them, or a full history
+  rewrite. Deleting in a commit isn't enough.
+- Never copy third-party docs into a public repo; cite by section.
+- Never commit account numbers, balances, credentials or transaction-level
+  personal data.
+
+## 9. Environment
+
+- Blocked network request: report the domain and reason, and ask me to add it
+  to the environment allowlist. No mirrors, proxies or vendored copies.
+- Record quirks (what's reachable, which tools are installed, what fails) in
+  `CLAUDE.md` → "Environment quirks" when first found.
+- Dependency setup goes in a `SessionStart` hook (`.claude/hooks/`) so tests
+  work before the first prompt. Make it idempotent and skip work when the lock
+  file hasn't changed.
+
+## 10. Units and shop docs
+
+Imperial with metric in parentheses: 400 SFM (122 m/min). No conversions inside
+G-code or other code blocks.
+
+## 11. Where conventions live
+
+| Piece | Lives in | Reaches cloud sessions via |
+|---|---|---|
+| This document | This repo | Me; linked from each `CLAUDE.md` |
+| Per-repo rules | Each repo's `CLAUDE.md`, started from `template/` | The repo itself |
+| Skills (`wrap-session`, …) | `skills/` here is the source of truth | Account-level skills on claude.ai (confirmed to load in cloud sessions) |
+
+Each repo's `CLAUDE.md` copies the rules it needs instead of pointing here, so
+a session never depends on reaching this repo. Change a convention here first,
+then update the repos that use it.
+
+**Not adopting agentic-sdlc wholesale.** Chris's plugin assumes a GitHub-issue
+queue, parallel builders and a chief-of-staff main thread. Most of my repos
+are one session at a time, with status in a file. Borrowed instead: the check
+before work, the enforcement levels, the `correct` playbook, the context
+budget, and the "Needs you" reply. Its `git-denylist` hook is the first
+candidate to copy (MIT) when I add hooks.
+
+## Sources
+
+- Anthropic, [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
+- Chris Dowin, [agentic-sdlc](https://github.com/cdowin/agentic-sdlc) v5.4.0
+- My repos' `CLAUDE.md` files as of 2026-12-09
