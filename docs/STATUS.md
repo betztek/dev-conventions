@@ -41,7 +41,7 @@ for the other. Tested twice on this repo's wrap-ups (2026-12-09).
 
 ## Done (recent)
 
-- 2026-12-13 Found applying the template to two existing repos: default branch hardcoded as `main`; squash-merged branches flagged as stranded; no slot for protected baseline branches or related repos; STATUS files growing a section per session; squash merging still allowed. Fixed in template, `CONVENTIONS.md` and `wrap-session`.
+- 2026-12-13 Found applying the template to two existing repos: default branch hardcoded as `main`; squash-merged branches flagged as stranded; no slot for protected baseline branches or related repos; STATUS files growing a section per session; squash merging still allowed; `.claude/rules/` described as on-demand, but unscoped files load at every start. Fixed in template, `CONVENTIONS.md` and `wrap-session`.
 
 - 2026-12-09 Owner review: A, C, D approved; B amended (CI gate only once a repo has `ci-ok`). Repo made public. Private repo names removed.
 - 2026-12-09 Account `wrap-session` skill synced (step 1 prefers `docs/STATUS.md`).

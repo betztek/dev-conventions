@@ -29,7 +29,7 @@ follows from that.
 | File | Holds | Doesn't hold |
 |---|---|---|
 | `CLAUDE.md` | Durable rules: risk, commands, hard rules, git, environment quirks | Status, task lists, history |
-| `.claude/rules/*.md` | Long reference loaded on demand (variable maps, schemas, parameter tables) | Rules Claude needs every session |
+| `.claude/rules/*.md` | Long reference (variable maps, schemas, parameter tables), path-scoped where possible | Rules Claude needs every session |
 | `docs/STATUS.md` | The **only** task list: current state, next steps, blocked, owner-only items. Under ~100 lines | Rules, history, session logs |
 | `README.md` | What it is, for humans | Agent instructions |
 | `PRIVATE-CONTENT.md` | Register of third-party/copyrighted files (manuals, vendor code) | Only needed in repos that hold such files |
@@ -43,8 +43,20 @@ number). Plain wording, no IMPORTANT or capitals: current models follow a
 plain line, and emphasis makes them over-apply it. Run `/doctor prompt-audit`
 now and then to catch stale or contradictory lines.
 
-Reference material goes in `.claude/rules/`. A rule that only matters in one
-part of the tree gets a `paths:` frontmatter filter so it loads only there.
+Reference material goes in `.claude/rules/`. A rules file **without** a
+`paths:` filter loads at every session start, like `CLAUDE.md`: moving text
+there organizes it but saves no context. A file with `paths:` loads when
+Claude reads or edits a matching file:
+
+```
+---
+paths:
+  - "**/*.nc"
+---
+```
+
+Give reference material a `paths:` filter unless every session needs it.
+(Claude Code memory docs, checked 2026-12-13.)
 Repeatable procedures go in skills, not `CLAUDE.md`.
 
 A repo that depends on another (a test corpus, a shared library) names it in
