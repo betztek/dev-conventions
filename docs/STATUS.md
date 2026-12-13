@@ -5,9 +5,9 @@ Updated: 2026-12-13
 ## Now
 
 `CONVENTIONS.md`, `template/` and `skills/wrap-session/` are on `main`
-(PRs #1–#4). The account-level `wrap-session` skill must match
+(PRs #1–#6). The account-level `wrap-session` skill must match
 `skills/wrap-session/SKILL.md`; after changing one, propose the same edit
-for the other. Tested twice on this repo's wrap-ups (2026-12-09).
+for the other. In sync as of 2026-12-13. Template applied to two existing repos 2026-12-13.
 
 ## Next session
 
@@ -32,17 +32,19 @@ for the other. Tested twice on this repo's wrap-ups (2026-12-09).
 ## Owner
 
 - [ ] Turn on "Automatically delete head branches" in the two repos that have it off (Settings → General → Pull Requests). Session-start checks in those repos will flag which.
-- [ ] Sync the account-level `wrap-session` skill with `skills/wrap-session/SKILL.md` after this PR merges (squash-merge check in step 6, no dated sections in step 3): on claude.ai, replace the skill where you uploaded it before with the file from `main`.
+- [ ] Turn off "Allow squash merging" and "Allow rebase merging" in each repo, this one included (Settings → General → Pull Requests). Session start in the template checks it.
 
 ## Dead ends
 
 - Force-pushing a PR branch to clean commit messages: blocked by the session's safety check. Leave the messages; the merge commit's summary carries the intent. (Squash-merging was the old workaround; it breaks the merge-commit rule and makes branches look stranded.)
 - `gh pr create` / other GraphQL `gh` commands: refused in cloud sessions. Use `gh api repos/<owner>/<repo>/pulls` (REST).
+- Changing repo settings with `gh api -X PATCH repos/...`: refused by the session proxy. Settings are Owner items.
+- Editing the account-level skill from a cloud session: the synced copy on the VM is read back on the next start. Owner pastes an edit prompt into a claude.ai chat instead.
 
 ## Done (recent)
 
+- 2026-12-13 Account `wrap-session` skill synced with `main` (PR #6 changes).
 - 2026-12-13 Found applying the template to two existing repos: default branch hardcoded as `main`; squash-merged branches flagged as stranded; no slot for protected baseline branches or related repos; STATUS files growing a section per session; squash merging still allowed; `.claude/rules/` described as on-demand, but unscoped files load at every start. Fixed in template, `CONVENTIONS.md` and `wrap-session`.
-
 - 2026-12-09 Owner review: A, C, D approved; B amended (CI gate only once a repo has `ci-ok`). Repo made public. Private repo names removed.
 - 2026-12-09 Account `wrap-session` skill synced (step 1 prefers `docs/STATUS.md`).
 - 2026-12-09 Branch hygiene rules (PR #2).
