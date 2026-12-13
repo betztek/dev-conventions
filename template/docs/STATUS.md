@@ -2,6 +2,9 @@
 
 Updated: YYYY-MM-DD
 
+<Under about 100 lines. Results and history go in PR bodies, commits, or the doc
+they belong to; this file says what is true now and what comes next.>
+
 ## Now
 
 <Current state in 2–4 lines: what works, what's in flight, open PRs.>
