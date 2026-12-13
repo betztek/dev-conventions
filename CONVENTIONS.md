@@ -30,7 +30,7 @@ follows from that.
 |---|---|---|
 | `CLAUDE.md` | Durable rules: risk, commands, hard rules, git, environment quirks | Status, task lists, history |
 | `.claude/rules/*.md` | Long reference loaded on demand (variable maps, schemas, parameter tables) | Rules Claude needs every session |
-| `docs/STATUS.md` | The **only** task list: current state, next steps, blocked, owner-only items | Rules |
+| `docs/STATUS.md` | The **only** task list: current state, next steps, blocked, owner-only items. Under ~100 lines | Rules, history, session logs |
 | `README.md` | What it is, for humans | Agent instructions |
 | `PRIVATE-CONTENT.md` | Register of third-party/copyrighted files (manuals, vendor code) | Only needed in repos that hold such files |
 
@@ -46,6 +46,14 @@ now and then to catch stale or contradictory lines.
 Reference material goes in `.claude/rules/`. A rule that only matters in one
 part of the tree gets a `paths:` frontmatter filter so it loads only there.
 Repeatable procedures go in skills, not `CLAUDE.md`.
+
+A repo that depends on another (a test corpus, a shared library) names it in
+`CLAUDE.md` → "Related repos", with what a session may do there.
+
+**`docs/STATUS.md` stays short.** It says what is true now and what comes
+next. Session results belong in the PR body and commits; durable findings
+belong in the doc they are about (design, ledger). A STATUS file that grows a
+dated section per session stops being read.
 
 Existing repos use other names (`HANDOFF.md`, `TODO.md`, README "Status"
 section). Leave them; use `docs/STATUS.md` for new repos.
@@ -86,6 +94,11 @@ from this session.
 - PR into the default branch for every change. Never push to it directly.
 - **Claude merges after I approve** in chat ("merge #12"). Merge commit, not
   squash or rebase: history stays honest and baseline branches stay valid.
+  The repo settings allow only merge commits (squash and rebase merging off),
+  so the rule can't be broken by a button. Session start checks this.
+- **Protected branches:** the default branch, plus any baseline branch (e.g. a
+  trusted `production` that other tools test against). Never pushed to;
+  a baseline moves only when I ask. `CLAUDE.md` → Git names them.
 - **If the repo has CI, its required check must be green on the PR's current
   head before any merge.** Private repos on the free GitHub plan don't enforce
   rulesets, so Claude enforces it. Pending counts as not green. I override
@@ -99,6 +112,10 @@ from this session.
   another repo or a deploy depends on it, or more than one session works on
   it at a time. The PR that adds CI also adds the check commands to
   `CLAUDE.md` → Commands.
+- **CI that needs a private sibling repo** (a corpus, fixtures) checks it out
+  only when a read-only token secret exists, and the tests that need it skip
+  with a reason otherwise. Adding the secret is an Owner item; CI picks it up
+  without another change.
 - Commits keep the `Claude-Session:` trailer. `wrap-session` uses it to tell
   this session's branches from others'.
 - **Merge through the PR on GitHub** (`gh api …/pulls/<n>/merge`), never by
@@ -116,6 +133,11 @@ from this session.
   default branch and no open PR is stranded work. Report it; never act on
   another session's branch. Branches already fully merged are clutter, listed
   once for me to delete on GitHub.
+- **Squash-merged branches look stranded.** Their commits never reach the
+  default branch, so `git log <default>..<branch>` lists them all. Before
+  calling a branch stranded, look for a merged PR from it: if that PR's head
+  SHA is the branch tip, it's clutter. Commits after that SHA are real
+  unmerged work.
 - Cloud-session limits: can't delete remote branches or push tags. Use
   branches instead of tags for baselines.
 
@@ -133,7 +155,7 @@ when a mistake would be expensive:
 | Level | Holds | Use for |
 |---|---|---|
 | Design, types | Always | Make the wrong thing impossible to write |
-| Hook / deny rule | Always, locally | Never-ever rules: no push to `main`, no destructive git, no reads of secrets |
+| Hook / deny rule | Always, locally | Never-ever rules: no push to a protected branch, no destructive git, no reads of secrets |
 | CI check (`ci-ok`) | Always, every PR | Tests, lint, generated docs up to date, `CLAUDE.md` budget |
 | `CLAUDE.md` / skill | Almost always | Judgment calls, conventions with exceptions |
 | Review | Sampled | Over-testing, bloat, simplicity |

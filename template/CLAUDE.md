@@ -12,9 +12,14 @@ Conventions: betztek/dev-conventions `CONVENTIONS.md`. This file wins where they
    Report each, with its `ci-ok` state on the current head once CI exists, before
    other work.
    Never merge one without the owner's ask.
-3. Repo hygiene: `gh api repos/betztek/<repo> --jq .delete_branch_on_merge` must be
-   `true`. List branches with commits not on `main` and no open PR (stranded work).
-   Report either in "Needs you"; don't touch other sessions' branches.
+3. Repo hygiene: `gh api repos/betztek/<repo> --jq
+   '[.delete_branch_on_merge,.allow_squash_merge,.allow_rebase_merge]|@tsv'` must be
+   `true false false`. List branches with commits not on `<default>` and no open PR.
+   Before calling one stranded, check for a merged PR from it: `gh api
+   'repos/betztek/<repo>/pulls?state=closed&head=betztek:<branch>' --jq
+   '.[]|select(.merged_at)|.head.sha'`. That SHA equal to the branch tip means it was
+   squash-merged: clutter, not stranded. Report stranded work and clutter in "Needs
+   you"; don't touch other sessions' branches.
 4. Propose the next step from STATUS.
 
 ## Commands
@@ -52,9 +57,12 @@ All checks pass before a commit.
 
 ## Git
 
-- One branch per session; PR into `main`. Never push to `main`.
+- Default branch: `<default>`. Protected branches: `<default>`<, baseline branches such
+  as `production`>. Never push to a protected branch; baselines move only on the
+  owner's explicit ask.
+- One branch per session; PR into `<default>`.
 - After the first pushed commit, open a draft PR: `gh api repos/betztek/<repo>/pulls
-  -f title=<intent> -f head=<branch> -f base=main -f body=<done when + proof command>
+  -f title=<intent> -f head=<branch> -f base=<default> -f body=<done when + proof command>
   -F draft=true`. A one-commit change gets a normal PR instead.
 - Done and checks pass: mark it ready (`gh api -X POST
   repos/betztek/<repo>/pulls/<n>/ccr/ready_for_review`) and ask the owner to approve.
@@ -73,7 +81,14 @@ All checks pass before a commit.
 ## Status
 
 `docs/STATUS.md` is the only task list. Any commit that finishes or advances an
-item updates it in the same commit. No status in this file.
+item updates it in the same commit. No status in this file. Keep it under about 100
+lines: results and history go in the PR body, the commit, or the doc they belong to
+(design, ledger), not in STATUS.
+
+## Related repos
+
+- <owner/repo: what this repo reads or writes there, e.g. "read-only test corpus;
+  commit there only when asked". Delete this section if there are none.>
 
 ## Environment quirks
 
