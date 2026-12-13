@@ -16,10 +16,10 @@ for the other. Tested twice on this repo's wrap-ups (2026-12-09).
 
 ## Next
 
-- [ ] Hooks for the never-ever rules, in the template: refuse `git push` to `main` and destructive git (adapt agentic-sdlc's `git-denylist.sh`, MIT); refuse a merge unless `ci-ok` is green on the head, once the repo has CI. Each with an allowed and a refused test case.
+- [ ] Hooks for the never-ever rules, in the template (working example to adapt: monarch-config `.claude/hooks/monarch_guard.py` + `tests/test_monarch_guard.py`, a tested `PreToolUse` hook that fails closed): refuse `git push` to `main` and destructive git (adapt agentic-sdlc's `git-denylist.sh`, MIT); refuse a merge unless `ci-ok` is green on the head, once the repo has CI. Each with an allowed and a refused test case.
 - [ ] Add a `CLAUDE.md` for this repo once the conventions settle.
 - [ ] Try the template on the next new repo; fix what doesn't fit.
-- [ ] Repos whose `CLAUDE.md` merges locally (merge, then push the default branch) bypass branch auto-delete: switch them to merging through the PR when each is next active. Two done 2026-12-13.
+- [ ] Repos whose `CLAUDE.md` merges locally (merge, then push the default branch) bypass branch auto-delete: switch them to merging through the PR when each is next active. Three done 2026-12-13 (monarch-config: PR #1 there).
 - [ ] Bring older repos' `CLAUDE.md` files in line when each is next active: 200-line budget, no architecture tours, reference material into `.claude/rules/`. Two done 2026-12-13.
 
 ## Later / maybe

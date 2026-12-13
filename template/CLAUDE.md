@@ -24,8 +24,11 @@ Conventions: betztek/dev-conventions `CONVENTIONS.md`. This file wins where they
 
 ## Commands
 
+<Delete this section if the repo has nothing to install, test or lint (docs, notes).
+A config-record repo lists its diff and test commands here.>
+
 ```
-<install>   # the SessionStart hook does this
+<install>   # the SessionStart hook does this, if the repo has one
 <test>
 <lint>
 ```

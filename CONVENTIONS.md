@@ -96,6 +96,32 @@ section). Leave them; use `docs/STATUS.md` for new repos.
 - Answers I give that matter later go into a file in the same session (notes
   file, ledger, rulebook), marked `(owner, YYYY-MM-DD)`.
 
+**Config-record repos** (a repo that records the intended state of a live
+system, such as a finance app's rules, and why; the live system is changed
+through an MCP connector). What works in monarch-config:
+
+- **Diff first.** Session start pulls live state into dated snapshot files
+  (one entity per line, keyed by id) and runs a diff script that exits 0 (same)
+  or 1 (differs). Differences are changes made outside Claude: log them as
+  `external` before any other work.
+- **Snapshot before the first write and after the last**, committed
+  separately so `git log` shows before and after.
+- **Undo before bulk edits.** Prefer tools that return an undo id and log the
+  id. Where there is no undo, commit a before-image (ids only) first.
+- **Proposals are tables** (`Ref | Before → After | Why | Matches`), lettered
+  A, B, C. Nothing is written without a yes. The check for a change set: the
+  tool's preview count, and the post-change diff matching the approved table.
+- **The owner's yes to a change set also covers merging the PR that only
+  records it** (snapshots, backups, changelog). Changes to `CLAUDE.md`, policy,
+  scripts or hooks still need their own yes.
+- **Never-ever rules about the live system go in a `PreToolUse` hook** on the
+  connector's tools, with tests: refuse a write when today's snapshot or
+  before-image isn't committed, and refuse tool arguments that must never be
+  sent. Deny tools that must never run in `permissions.deny`. Both take effect
+  mid-session.
+- A `CHANGELOG.md` of every live change with ids; an owner task file with
+  click paths for web-UI-only work the connector can't do.
+
 **End:** say "wrap up". The `wrap-session` skill (`skills/wrap-session/`)
 updates the status file, proposes durable `CLAUDE.md` edits, pushes, marks
 finished PRs ready (unfinished ones stay draft), and audits for unmerged work
@@ -167,7 +193,7 @@ when a mistake would be expensive:
 | Level | Holds | Use for |
 |---|---|---|
 | Design, types | Always | Make the wrong thing impossible to write |
-| Hook / deny rule | Always, locally | Never-ever rules: no push to a protected branch, no destructive git, no reads of secrets |
+| Hook / deny rule | Always, locally | Never-ever rules: no push to a protected branch, no destructive git, no reads of secrets, no live-system write without a committed snapshot or backup |
 | CI check (`ci-ok`) | Always, every PR | Tests, lint, generated docs up to date, `CLAUDE.md` budget |
 | `CLAUDE.md` / skill | Almost always | Judgment calls, conventions with exceptions |
 | Review | Sampled | Over-testing, bloat, simplicity |
