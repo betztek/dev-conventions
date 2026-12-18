@@ -104,6 +104,9 @@ item updates it in the same commit. No status in this file. Keep it under about 
 lines: results and history go in the PR body, the commit, or the doc they belong to
 (design, ledger), not in STATUS.
 
+Private repo: a commit that adds, moves or retires a doc the owner should read or
+review updates README → "For the owner". Public repo: no such section.
+
 ## Related repos
 
 - <owner/repo: what this repo reads or writes there, e.g. "read-only test corpus;
