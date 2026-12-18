@@ -8,6 +8,7 @@ How I set up and run agent dev repos (Claude Code, mostly cloud sessions, mostly
 | [`template/`](template/) | Copy into a new repo: `CLAUDE.md`, `docs/STATUS.md` |
 | [`skills/`](skills/) | Source of truth for my Claude skills (`wrap-session`). Deployed as account-level skills on claude.ai |
 | [`docs/STATUS.md`](docs/STATUS.md) | Open items for this repo |
+| [`docs/SOURCES.md`](docs/SOURCES.md) | Guidance to re-check monthly, with baselines. Add a row to watch a new source |
 
 ## New repo
 
