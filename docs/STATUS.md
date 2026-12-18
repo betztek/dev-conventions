@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-13
+Updated: 2026-12-18
 
 ## Now
 
@@ -16,7 +16,7 @@ for the other. In sync as of 2026-12-13. Template applied to two existing repos 
 
 ## Next
 
-- [ ] Hooks for the never-ever rules, in the template (working example to adapt: monarch-config `.claude/hooks/monarch_guard.py` + `tests/test_monarch_guard.py`, a tested `PreToolUse` hook that fails closed): refuse `git push` to `main` and destructive git (adapt agentic-sdlc's `git-denylist.sh`, MIT); refuse a merge unless `ci-ok` is green on the head, once the repo has CI. Each with an allowed and a refused test case.
+- [ ] Hooks for the never-ever rules, in the template (working example to adapt: monarch-config `.claude/hooks/monarch_guard.py` + `tests/test_monarch_guard.py`, a tested `PreToolUse` hook that fails closed): refuse `git push` to `main` and destructive git (adapt agentic-sdlc's `git-denylist.sh`, MIT); refuse a merge unless `ci-ok` is green on the head, once the repo has CI. Each with an allowed and a refused test case. Every refusal message names the allowed alternative (e.g. "open a PR instead"), so the agent corrects course instead of retrying.
 - [ ] Add a `CLAUDE.md` for this repo once the conventions settle.
 - [ ] Try the template on the next new repo; fix what doesn't fit.
 - [ ] Repos whose `CLAUDE.md` merges locally (merge, then push the default branch) bypass branch auto-delete: switch them to merging through the PR when each is next active. Three done 2026-12-13 (monarch-config: PR #1 there).
@@ -43,6 +43,7 @@ for the other. In sync as of 2026-12-13. Template applied to two existing repos 
 
 ## Done (recent)
 
+- 2026-12-18 Simon Willison review (owner approved all): rules as context plus judgment, checks at session start, use-it evidence, phone-first PR bodies with folded notes, HTML explainers for complex PRs, different-model reviewer, his blog added to SOURCES.
 - 2026-12-13 Account `wrap-session` skill synced with `main` (PR #6 changes).
 - 2026-12-13 Found applying the template to two existing repos: default branch hardcoded as `main`; squash-merged branches flagged as stranded; no slot for protected baseline branches or related repos; STATUS files growing a section per session; squash merging still allowed; `.claude/rules/` described as on-demand, but unscoped files load at every start. Fixed in template, `CONVENTIONS.md` and `wrap-session`.
 - 2026-12-09 Owner review: A, C, D approved; B amended (CI gate only once a repo has `ci-ok`). Repo made public. Private repo names removed.
