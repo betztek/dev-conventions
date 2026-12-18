@@ -7,7 +7,7 @@ Updated: 2026-12-18
 `CONVENTIONS.md`, `template/` and `skills/wrap-session/` are on `main`
 (PRs #1–#6). The account-level `wrap-session` skill must match
 `skills/wrap-session/SKILL.md`; after changing one, propose the same edit
-for the other. In sync as of 2026-12-13. Template applied to two existing repos 2026-12-13.
+for the other. Out of sync since 2026-12-18: new step 4 (owner doc map) awaits the Owner item below. Template applied to two existing repos 2026-12-13.
 
 ## Next session
 
@@ -31,6 +31,8 @@ for the other. In sync as of 2026-12-13. Template applied to two existing repos 
 
 ## Owner
 
+- [ ] Sync the account-level `wrap-session` skill with `skills/wrap-session/SKILL.md` (new step 4, owner doc map; steps renumbered). Paste an edit prompt into a claude.ai chat.
+- [ ] The "Monthly conventions propagation" task stores its own prompt copy: apply step 2d's README change from `docs/PROPAGATE.md` to it (Claude can do this from a session with a yes).
 - [ ] Turn on "Automatically delete head branches" in the two repos that have it off (Settings → General → Pull Requests). Session-start checks in those repos will flag which.
 - [ ] Turn off "Allow squash merging" and "Allow rebase merging" in each repo, this one included (Settings → General → Pull Requests). Session start in the template checks it.
 
@@ -43,6 +45,7 @@ for the other. In sync as of 2026-12-13. Template applied to two existing repos 
 
 ## Done (recent)
 
+- 2026-12-18 Private repos: README "For the owner" section links docs to read or review; pending reviews stay in STATUS (owner, 2026-12-18). Template README, `wrap-session` step 4, propagation scope.
 - 2026-12-18 Simon Willison review (owner approved all): rules as context plus judgment, checks at session start, use-it evidence, phone-first PR bodies with folded notes, HTML explainers for complex PRs, different-model reviewer, his blog added to SOURCES.
 - 2026-12-18 Monthly propagation task designed (`docs/PROPAGATE.md`); template's `Conventions:` line carries a baseline sha.
 - 2026-12-13 Account `wrap-session` skill synced with `main` (PR #6 changes).

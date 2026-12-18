@@ -31,8 +31,17 @@ follows from that.
 | `CLAUDE.md` | Durable rules: risk, commands, hard rules, git, environment quirks | Status, task lists, history |
 | `.claude/rules/*.md` | Long reference (variable maps, schemas, parameter tables), path-scoped where possible | Rules Claude needs every session |
 | `docs/STATUS.md` | The **only** task list: current state, next steps, blocked, owner-only items. Under ~100 lines | Rules, history, session logs |
-| `README.md` | What it is, for humans | Agent instructions |
+| `README.md` | What it is, for humans. Private repos: a "For the owner" section linking the docs I should read or review | Agent instructions, task lists |
 | `PRIVATE-CONTENT.md` | Register of third-party/copyrighted files (manuals, vendor code) | Only needed in repos that hold such files |
+
+**Private READMEs map the docs I need.** A "For the owner" section links each
+doc I should read or review (design, ledger, rulebook, runbooks,
+`PRIVATE-CONTENT.md`), with one line on when to open it, plus a link to
+`docs/STATUS.md` for anything waiting on me. Pending reviews stay in STATUS,
+not here: they expire, and a second copy drifts. The commit that adds, moves
+or retires such a doc updates the section, and `wrap-session` checks its
+links. Public repos skip this: their README serves users, and owner pointers
+go in `CLAUDE.md` or STATUS.
 
 **`CLAUDE.md` holds only what Claude can't work out from the repo:** the
 check commands, misleading spots in the code, decisions that aren't written

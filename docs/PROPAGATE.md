@@ -69,8 +69,10 @@ dev-conventions itself.
       Note "skipped: PR #n touches conventions".
    d. On branch claude/conventions-<HEAD short sha>, edit only convention
       files: CLAUDE.md, .claude/rules/, .claude/settings.json, .claude/hooks/,
-      and the sections (never the items) of docs/STATUS.md. Never code, tests,
-      CI or task contents.
+      the sections (never the items) of docs/STATUS.md, and, in a private
+      repo only, README.md's "For the owner" section (add it if missing,
+      linking only docs that exist). Never code, tests, CI, task contents
+      or the rest of the README.
       - The repo's CLAUDE.md wins where it differs on purpose (a hard rule, a
         quirk, a deleted optional section). If you can't tell whether a
         difference is on purpose, don't edit: ask in the PR body.
