@@ -40,8 +40,14 @@ anywhere else, and anything I've had to correct twice. No architecture tours
 or file-layout descriptions; Claude reads the code. Budget: 200 lines
 (Anthropic's guidance; Chris's `context-budget` hook warns at the same
 number). Plain wording, no IMPORTANT or capitals: current models follow a
-plain line, and emphasis makes them over-apply it. Run `/doctor prompt-audit`
-now and then to catch stale or contradictory lines.
+plain line, and emphasis makes them over-apply it. For the same reason, prefer
+context to commands: say what a rule protects and let Claude judge the edge
+cases. A line written as "always" or "never" has to be true every time,
+because Claude reads it every time; one that holds 90% of the time misleads in
+the other 10%. Keep absolutes for the never-ever rules, and enforce those with
+hooks (§5). No examples or long don't-lists either: they narrow what current
+models try. Run `/doctor prompt-audit` now and then to catch stale or
+contradictory lines.
 
 Reference material goes in `.claude/rules/`. A rules file **without** a
 `paths:` filter loads at every session start, like `CLAUDE.md`: moving text
@@ -75,12 +81,15 @@ section). Leave them; use `docs/STATUS.md` for new repos.
 **Start** (in `CLAUDE.md`, so every session does it):
 
 1. `git pull`. Read `docs/STATUS.md`.
-2. List open PRs and their required-check state. Report any before starting
+2. Run the check commands (the fast suite, if the full one is slow). This
+   proves the starting point is green, shows how big the project is, and
+   makes Claude test its own changes later. Repos with no tests skip it.
+3. List open PRs and their required-check state. Report any before starting
    other work; a PR waiting for my approval can be the only place some work
    shows up.
-3. Repo-specific checks (e.g. a config-record repo diffs live state against the last
+4. Repo-specific checks (e.g. a config-record repo diffs live state against the last
    snapshot and logs external changes first).
-4. Propose the next step.
+5. Propose the next step.
 
 **During:**
 
@@ -90,6 +99,11 @@ section). Leave them; use `docs/STATUS.md` for new repos.
   body = "done when" and the command that proves it. In-progress work is then
   visible to every session and on my phone, even if the session dies before
   wrap-up. Exception: a change that fits in one commit gets a normal PR.
+- **PR bodies are read on a phone.** Open with one or two sentences on what
+  changes and why, then the "Needs you" list if there is one, then the proof
+  (command and output, screenshots). Everything else (approach, file-by-file
+  notes, alternatives) goes inside a collapsed `<details><summary>Claude's
+  notes</summary> … </details>` block, which GitHub renders folded.
 - **Draft means in progress; ready means it needs me.** When the work is done
   and its checks pass, Claude marks the PR ready and asks for approval.
   Abandoned work: close the draft with a one-line reason.
@@ -181,11 +195,17 @@ from this session.
 
 ## 5. Checks, and where rules live
 
-**Every task needs a check before it starts:** an outcome, a "done when", and
-a command that comes back pass or fail. No check, not ready (Chris's "oracle"
-rule). With a check, Claude can close the loop itself instead of me being the
-test suite. Reports end with evidence: the command run and its output, not
-"tests pass".
+**Know the check before starting:** an outcome, a "done when", and where
+possible a command that comes back pass or fail (Chris's "oracle" rule). With
+a check, Claude closes the loop itself instead of me being the test suite.
+When a task has no sensible automated check (a doc edit, a one-line config
+change), say how it will be verified instead. Reports end with evidence: the
+command run and its output, not "tests pass".
+
+**Use it, not just test it.** Passing tests don't prove the thing works. Where
+there is something to run, Claude also exercises it the way a user would
+(`python -c`, `curl` against a dev server, a Playwright screenshot of a UI) and
+puts what it saw in the PR. Anything found that way gets a red/green test.
 
 **Put each rule at the cheapest level that reliably holds**, highest first
 when a mistake would be expensive:
@@ -207,23 +227,35 @@ hasn't seen the conversation, against the spec, and say "skip style": a
 reviewer asked to find problems always finds something, and fixing every
 nitpick adds bloat.
 
+- **Use a different model for the reviewer** when one suited to the review is
+  available: a different model catches things the author's model is blind to.
+  A different model family (an OpenAI model reviewing Claude's work) is best,
+  but cloud sessions only offer Claude models. There, use another Claude model
+  at least as capable for the task (the `model` option of the Agent tool). If
+  none fits, use the same model in a fresh context.
+- **Ask the reviewer to separate real defects from hypothetical concerns.**
+  Adversarial review pushes toward over-engineering against problems that may
+  never happen. Fix the defects; list the hypotheticals for me to decide.
+
+**HTML explainer for complex PRs.** When a PR is hard to follow from its diff
+(new logic, several moving parts, a risky change I must approve), Claude
+publishes an HTML explainer: what changed and why, the key parts of the diff
+with notes in the margin, diagrams where they help. It's a private claude.ai
+artifact, linked from the PR body. Built for a phone screen. Skip it for
+small or routine PRs. If the session can't publish artifacts, say so in the
+PR instead.
+
 ## 6. Red-green TDD, where it fits
 
-**Use it for** logic with a checkable answer: parsers, interpreters, calculators,
-linters, data transforms, anything where a wrong answer costs money or
-hardware.
+"Use red/green TDD" is enough of an instruction: current models know it means
+write the test, watch it fail for the expected reason, then write the code
+that passes. It pays off most on logic with a checkable answer (parsers,
+interpreters, calculators, linters, data transforms) and wherever a wrong
+answer costs money or hardware. A test written after the code, or one that
+passed on its first run, hasn't shown it can catch anything.
 
-1. Write one failing test. Run it and see it fail **for the expected reason**.
-2. Write the least code that passes. Run it green.
-3. Refactor. Commit at green.
-4. A test that passes on first run proves nothing: break the code once on
-   purpose to see it fail.
-
-Never write the implementation and its tests in the same step.
-
-**Skip it for** (and say so in the commit): throwaway spikes (delete and
-rebuild test-first if kept), pure data tables (cover with a schema test
-written first), docs, config mirrors, UI layout.
+Where it doesn't fit (a spike, a data table, docs, layout), Claude decides and
+says so in the commit. A spike that is kept gets rebuilt test-first.
 
 **Test against sources, not against the code.** Expected values come from
 published standards, manuals or measured results, never from running the code
@@ -294,6 +326,8 @@ candidate to copy (MIT) when I add hooks.
 
 - Anthropic, [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 - Chris Dowin, [agentic-sdlc](https://github.com/cdowin/agentic-sdlc) v5.4.0
+- Simon Willison, [Agentic Engineering Patterns](https://simonwillison.net/guides/agentic-engineering-patterns/)
+  and his 2026 posts on PR descriptions, review and testing (reviewed 2026-12-18)
 - My repos' `CLAUDE.md` files as of 2026-12-09
 
 The sources still being watched, with baselines, are in

@@ -66,10 +66,12 @@ dev-conventions itself.
    e. Push and open a PR (not a draft) into the default branch:
       `gh api repos/betztek/<repo>/pulls -f title="Conventions: catch up to
       dev-conventions@<short sha>" -f head=<branch> -f base=<default> -f body=...`
-      Body: lettered proposals (A, B, C), one line each: what changes and the
-      CONVENTIONS.md section or template line it comes from. Then questions,
-      if any. End with: "Approve, or name letters to drop. The baseline moves
-      to <short sha> either way, so dropped items aren't proposed again."
+      Body, for a phone: one sentence on what changes; "Needs you": "Approve,
+      or name letters to drop. The baseline moves to <short sha> either way,
+      so dropped items aren't proposed again", plus any questions; then
+      lettered proposals (A, B, C), one line each: what changes and the
+      CONVENTIONS.md section or template line it comes from. Anything longer
+      goes in <details><summary>Claude's notes</summary> … </details>.
 3. Finish with one line per repo: PR link, "up to date", "inactive", or
    "skipped" with the reason. Write nothing about these repos into
    dev-conventions.

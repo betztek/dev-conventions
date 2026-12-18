@@ -38,6 +38,17 @@ the workflow (cloud sessions, phone, CLAUDE.md, skills, hooks, PRs).
 |---|---|
 | [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) (index: `https://platform.claude.com/docs/llms.txt`) | §2 plain wording, how `CLAUDE.md` and skills are written |
 
+## Simon Willison
+
+Blog at simonwillison.net. Read the guide whole; read posts since the
+baseline. Most posts are about his own projects (Datasette, LLM): keep only
+ones about working with coding agents.
+
+| Source | Baseline (reviewed) | Bears on |
+|---|---|---|
+| [Agentic Engineering Patterns](https://simonwillison.net/guides/agentic-engineering-patterns/) (guide) | 2026-12-18 | §3, §5, §6: testing, review, PRs, git |
+| Tag feeds: [ai-assisted-programming](https://simonwillison.net/tags/ai-assisted-programming.atom), [coding-agents](https://simonwillison.net/tags/coding-agents.atom), [claude-code](https://simonwillison.net/tags/claude-code.atom) | Posts through 2026-12-18 | Whole document |
+
 ## Versioned sources
 
 | Source | Baseline (reviewed) | Read |
