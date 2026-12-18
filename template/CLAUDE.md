@@ -8,11 +8,13 @@ Conventions: betztek/dev-conventions `CONVENTIONS.md`. This file wins where they
 ## Session start
 
 1. `git pull`. Read `docs/STATUS.md`.
-2. List open PRs: `gh api 'repos/betztek/<repo>/pulls?state=open' --jq '.[]|[.number,.title]|@tsv'`.
+2. Run the checks in Commands (the fast suite if the full one is slow) and report the
+   result. Skip if the repo has none.
+3. List open PRs: `gh api 'repos/betztek/<repo>/pulls?state=open' --jq '.[]|[.number,.title]|@tsv'`.
    Report each, with its `ci-ok` state on the current head once CI exists, before
    other work.
    Never merge one without the owner's ask.
-3. Repo hygiene: `gh api repos/betztek/<repo> --jq
+4. Repo hygiene: `gh api repos/betztek/<repo> --jq
    '[.delete_branch_on_merge,.allow_squash_merge,.allow_rebase_merge]|@tsv'` must be
    `true false false`. List branches with commits not on `<default>` and no open PR.
    Before calling one stranded, check for a merged PR from it: `gh api
@@ -20,7 +22,7 @@ Conventions: betztek/dev-conventions `CONVENTIONS.md`. This file wins where they
    '.[]|select(.merged_at)|.head.sha'`. That SHA equal to the branch tip means it was
    squash-merged: clutter, not stranded. Report stranded work and clutter in "Needs
    you"; don't touch other sessions' branches.
-4. Propose the next step from STATUS.
+5. Propose the next step from STATUS.
 
 ## Commands
 
@@ -33,7 +35,8 @@ A config-record repo lists its diff and test commands here.>
 <lint>
 ```
 
-All checks pass before a commit.
+Checks pass before a PR is marked ready. A work-in-progress commit pushed with
+failing checks says so in its message.
 
 ## Hard rules
 
@@ -44,12 +47,14 @@ All checks pass before a commit.
 - The owner works from a phone. Claude runs every command and does all git work.
   Replies open with a numbered "Needs you" list when the owner must act. Ask for
   approvals as short yes/no lists; letter sets of proposals (A, B, C).
-- Before starting a task, state its "done when" and the command that proves it.
-  Report the command and its output as evidence.
+- Before starting a task, state its "done when" and how it will be verified (a
+  command where possible). Report the command and its output as evidence.
+- Where there is something to run, also use it the way a user would (`python -c`,
+  `curl`, a screenshot) and put what you saw in the PR. Anything that turns up gets
+  a red/green test.
 - Anything only the owner can do goes in `docs/STATUS.md` → Owner, with steps.
-- Red-green TDD for logic with a checkable answer: one failing test, see it fail
-  for the right reason, least code to pass, refactor, commit at green. Exceptions
-  (spikes, data tables, docs) are stated in the commit.
+- Use red/green TDD for logic with a checkable answer. Where it doesn't fit, use
+  your judgement and say why in the commit.
 - Expected test values come from sources (standards, manuals, measured results),
   never from the code's own output.
 - Never guess a requirement or external behavior. Cite the source or mark it assumed.
@@ -67,6 +72,17 @@ All checks pass before a commit.
 - After the first pushed commit, open a draft PR: `gh api repos/betztek/<repo>/pulls
   -f title=<intent> -f head=<branch> -f base=<default> -f body=<done when + proof command>
   -F draft=true`. A one-commit change gets a normal PR instead.
+- PR body, for a phone: one or two sentences on what changes and why, then "Needs
+  you" if any, then the proof. Put the rest in `<details><summary>Claude's
+  notes</summary> … </details>`.
+- Complex or risky PR (hard to follow from the diff): publish a private claude.ai
+  HTML artifact explaining it (what and why, annotated key diff parts, diagrams if
+  useful, phone-readable) and link it from the PR body.
+- Risky diff: get a review from a subagent with no conversation context, against
+  the spec, style skipped. Use a different model from your own if one suited to the
+  review is available (a different family is best; in cloud sessions, another
+  Claude model at least as capable). Have it separate real defects from
+  hypothetical concerns; fix defects, list hypotheticals for the owner.
 - Done and checks pass: mark it ready (`gh api -X POST
   repos/betztek/<repo>/pulls/<n>/ccr/ready_for_review`) and ask the owner to approve.
   Abandoned: `gh api -X PATCH repos/betztek/<repo>/pulls/<n> -f state=closed`, with
