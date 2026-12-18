@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-13
+Updated: 2026-12-18
 
 ## Now
 
@@ -20,7 +20,7 @@ for the other. In sync as of 2026-12-13. Template applied to two existing repos 
 - [ ] Add a `CLAUDE.md` for this repo once the conventions settle.
 - [ ] Try the template on the next new repo; fix what doesn't fit.
 - [ ] Repos whose `CLAUDE.md` merges locally (merge, then push the default branch) bypass branch auto-delete: switch them to merging through the PR when each is next active. Three done 2026-12-13 (monarch-config: PR #1 there).
-- [ ] Bring older repos' `CLAUDE.md` files in line when each is next active: 200-line budget, no architecture tours, reference material into `.claude/rules/`. Two done 2026-12-13.
+- [ ] First propagation run (`docs/PROPAGATE.md`): repos without a `@ <sha>` on their `Conventions:` line get a full alignment PR (200-line budget, no architecture tours, reference material into `.claude/rules/`). Check the PRs fit, then tune the prompt. Replaces aligning each repo when next active.
 
 ## Later / maybe
 
@@ -31,6 +31,7 @@ for the other. In sync as of 2026-12-13. Template applied to two existing repos 
 
 ## Owner
 
+- [ ] Create the propagation scheduled task: steps in `docs/PROPAGATE.md` → Setup.
 - [ ] Turn on "Automatically delete head branches" in the two repos that have it off (Settings → General → Pull Requests). Session-start checks in those repos will flag which.
 - [ ] Turn off "Allow squash merging" and "Allow rebase merging" in each repo, this one included (Settings → General → Pull Requests). Session start in the template checks it.
 
@@ -43,6 +44,7 @@ for the other. In sync as of 2026-12-13. Template applied to two existing repos 
 
 ## Done (recent)
 
+- 2026-12-18 Monthly propagation task designed (`docs/PROPAGATE.md`); template's `Conventions:` line carries a baseline sha.
 - 2026-12-13 Account `wrap-session` skill synced with `main` (PR #6 changes).
 - 2026-12-13 Found applying the template to two existing repos: default branch hardcoded as `main`; squash-merged branches flagged as stranded; no slot for protected baseline branches or related repos; STATUS files growing a section per session; squash merging still allowed; `.claude/rules/` described as on-demand, but unscoped files load at every start. Fixed in template, `CONVENTIONS.md` and `wrap-session`.
 - 2026-12-09 Owner review: A, C, D approved; B amended (CI gate only once a repo has `ci-ok`). Repo made public. Private repo names removed.

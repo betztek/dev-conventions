@@ -3,7 +3,7 @@
 <One line: what this repo is.>
 <One line: what a mistake here costs, e.g. "Mistakes here crash machines. Be conservative.">
 
-Conventions: betztek/dev-conventions `CONVENTIONS.md`. This file wins where they differ.
+Conventions: betztek/dev-conventions `CONVENTIONS.md` @ `<dev-conventions sha>`. This file wins where they differ.
 
 ## Session start
 

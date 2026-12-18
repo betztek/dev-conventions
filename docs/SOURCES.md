@@ -50,4 +50,6 @@ When a review PR merges, its baselines become the new ones.
 ## Not watched
 
 - My own repos' `CLAUDE.md` files: one-time input (2026-12-09). Changes
-  there flow back through wrap-session proposals, not this review.
+  there flow back through wrap-session proposals, not this review. The
+  other direction, conventions out to the repos, is
+  [`PROPAGATE.md`](PROPAGATE.md), on the 9th.
