@@ -292,3 +292,7 @@ candidate to copy (MIT) when I add hooks.
 - Anthropic, [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 - Chris Dowin, [agentic-sdlc](https://github.com/cdowin/agentic-sdlc) v5.4.0
 - My repos' `CLAUDE.md` files as of 2026-12-09
+
+The sources still being watched, with baselines, are in
+[`docs/SOURCES.md`](docs/SOURCES.md). A monthly scheduled task reviews them
+and opens a PR with proposals when something relevant changed.
