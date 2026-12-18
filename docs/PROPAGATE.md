@@ -25,8 +25,11 @@ session (claude.ai/code/routines to edit it):
 - Environment: Dev Conventions. No connectors. Push notification when done.
 - No repos selected: step 0 of the prompt finds active repos with
   `list_repos` and attaches each with `add_repo`, so new repos are picked
-  up without editing the task. Forks are left out: their `CLAUDE.md` may
-  belong upstream.
+  up without editing the task. Forks are left out unless listed.
+- Always-include list: repos updated whatever their activity, forks
+  included (owner, 2026-12-18). The task holds the real list in place of
+  `ALWAYS_INCLUDE` below, because it names private repos and this repo is
+  public.
 - If a run reports "blocked" for `add_repo`, the attach needs approval in
   unattended runs: select the repos in the task instead and drop step 0.
 
@@ -41,15 +44,18 @@ dev-conventions itself.
 
 0. Attach repos. If betztek/dev-conventions isn't checked out, call add_repo
    for it (read access) and clone it. Then call list_repos and keep repos
-   owned by betztek that are not archived, not forks, not dev-conventions,
-   and pushed in the last 60 days. Count the rest as "inactive". For each
+   owned by betztek that are not archived and not dev-conventions, and
+   either pushed in the last 60 days and not a fork, or on the
+   always-include list: ALWAYS_INCLUDE (any activity, forks too).
+   Count the rest as "inactive". For each
    kept repo, call add_repo with push access and clone it. If add_repo is
    refused or waits for approval, note "blocked: <reason>" and go on.
 1. In dev-conventions, record HEAD = the sha of origin/main. Read
    CONVENTIONS.md, template/ and docs/PROPAGATE.md.
 2. For each repo attached in step 0, in order:
-   a. Skip if `gh api repos/betztek/<repo> --jq .pushed_at` is more than 60
-      days ago. Note "inactive".
+   a. Unless it's on the always-include list, skip if `gh api
+      repos/betztek/<repo> --jq .pushed_at` is more than 60 days ago.
+      Note "inactive".
    b. Read the `Conventions:` line in its CLAUDE.md.
       - Names HEAD: skip, note "up to date".
       - Names an older sha BASE: the changes to carry are
@@ -72,7 +78,8 @@ dev-conventions itself.
         `gh api repos/betztek/<repo> --jq .default_branch`). Never guess.
       - Keep CLAUDE.md under 200 lines.
       - Set the Conventions line to `@ <HEAD short sha>` in the same commit.
-   e. Push and open a PR (not a draft) into the default branch:
+   e. Push and open a PR (not a draft) into the repo's own default branch
+      (for a fork too: never a PR to the upstream repo):
       `gh api repos/betztek/<repo>/pulls -f title="Conventions: catch up to
       dev-conventions@<short sha>" -f head=<branch> -f base=<default> -f body=...`
       Body, for a phone: one sentence on what changes; "Needs you": "Approve,
