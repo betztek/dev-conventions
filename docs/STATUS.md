@@ -20,7 +20,7 @@ for the other. In sync as of 2026-12-13. Template applied to two existing repos 
 - [ ] Add a `CLAUDE.md` for this repo once the conventions settle.
 - [ ] Try the template on the next new repo; fix what doesn't fit.
 - [ ] Repos whose `CLAUDE.md` merges locally (merge, then push the default branch) bypass branch auto-delete: switch them to merging through the PR when each is next active. Three done 2026-12-13 (monarch-config: PR #1 there).
-- [ ] First propagation run (`docs/PROPAGATE.md`): repos without a `@ <sha>` on their `Conventions:` line get a full alignment PR (200-line budget, no architecture tours, reference material into `.claude/rules/`). Check the PRs fit, then tune the prompt. Replaces aligning each repo when next active.
+- [ ] First propagation run, 2027-01-09 (`docs/PROPAGATE.md`; task created 2026-12-18): repos without a `@ <sha>` on their `Conventions:` line get a full alignment PR (200-line budget, no architecture tours, reference material into `.claude/rules/`). Check the PRs fit, then tune the prompt. Replaces aligning each repo when next active.
 
 ## Later / maybe
 
@@ -31,7 +31,6 @@ for the other. In sync as of 2026-12-13. Template applied to two existing repos 
 
 ## Owner
 
-- [ ] Create the propagation scheduled task: steps in `docs/PROPAGATE.md` → Setup.
 - [ ] Turn on "Automatically delete head branches" in the two repos that have it off (Settings → General → Pull Requests). Session-start checks in those repos will flag which.
 - [ ] Turn off "Allow squash merging" and "Allow rebase merging" in each repo, this one included (Settings → General → Pull Requests). Session start in the template checks it.
 

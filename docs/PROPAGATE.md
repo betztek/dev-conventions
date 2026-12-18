@@ -16,18 +16,21 @@ Nothing about the target repos is written here: this repo is public, they
 may not be. Baselines live in each repo; results live in the run's session
 and the PRs.
 
-## Setup (owner, once)
+## Setup
 
-1. claude.ai/code/routines → **New**.
-2. **Prompt**: the block under [Prompt](#prompt), verbatim.
-3. **Repositories**: `betztek/dev-conventions` plus every repo to keep in
-   line. A task clones only the repos picked here, so add new repos to it
-   when you create them. Inactive ones cost nothing: the run skips them.
-4. **Trigger**: schedule, custom cron `41 20 9 * *` (UTC: the 9th, midday US time).
-5. **Connectors**: remove all. The task uses only GitHub.
-6. **Environment**: any whose network reaches GitHub (the default does).
-7. **Run now** once to check it. Later runs do nothing if no repo has
-   fallen behind `main`.
+Scheduled task "Monthly conventions propagation", created 2026-12-18 from a
+session (claude.ai/code/routines to edit it):
+
+- Schedule: cron `41 20 9 * *` (UTC: the 9th, midday US time).
+- Environment: Dev Conventions. No connectors. Push notification when done.
+- No repos selected: step 0 of the prompt finds active repos with
+  `list_repos` and attaches each with `add_repo`, so new repos are picked
+  up without editing the task. Forks are left out: their `CLAUDE.md` may
+  belong upstream.
+- If a run reports "blocked" for `add_repo`, the attach needs approval in
+  unattended runs: select the repos in the task instead and drop step 0.
+
+The task stores its own copy of the prompt. Change both together.
 
 ## Prompt
 
@@ -36,11 +39,17 @@ Monthly propagation of betztek/dev-conventions to my other repos. Unattended:
 open PRs, never merge, never push to a default branch, never change
 dev-conventions itself.
 
+0. Attach repos. If betztek/dev-conventions isn't checked out, call add_repo
+   for it (read access) and clone it. Then call list_repos and keep repos
+   owned by betztek that are not archived, not forks, not dev-conventions,
+   and pushed in the last 60 days. Count the rest as "inactive". For each
+   kept repo, call add_repo with push access and clone it. If add_repo is
+   refused or waits for approval, note "blocked: <reason>" and go on.
 1. In dev-conventions, record HEAD = the sha of origin/main. Read
    CONVENTIONS.md, template/ and docs/PROPAGATE.md.
-2. For each other repo in this session, in order:
-   a. Skip if archived, or if `gh api repos/betztek/<repo> --jq .pushed_at`
-      is more than 60 days ago. Note "inactive".
+2. For each repo attached in step 0, in order:
+   a. Skip if `gh api repos/betztek/<repo> --jq .pushed_at` is more than 60
+      days ago. Note "inactive".
    b. Read the `Conventions:` line in its CLAUDE.md.
       - Names HEAD: skip, note "up to date".
       - Names an older sha BASE: the changes to carry are
@@ -72,8 +81,8 @@ dev-conventions itself.
       lettered proposals (A, B, C), one line each: what changes and the
       CONVENTIONS.md section or template line it comes from. Anything longer
       goes in <details><summary>Claude's notes</summary> … </details>.
-3. Finish with one line per repo: PR link, "up to date", "inactive", or
-   "skipped" with the reason. Write nothing about these repos into
+3. Finish with one line per repo: PR link, "up to date", "blocked" or
+   "skipped" with the reason, then the count of inactive repos. Write nothing about these repos into
    dev-conventions.
 ```
 
