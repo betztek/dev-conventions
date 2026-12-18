@@ -309,8 +309,11 @@ G-code or other code blocks.
 | Skills (`wrap-session`, …) | `skills/` here is the source of truth | Account-level skills on claude.ai (confirmed to load in cloud sessions) |
 
 Each repo's `CLAUDE.md` copies the rules it needs instead of pointing here, so
-a session never depends on reaching this repo. Change a convention here first,
-then update the repos that use it.
+a session never depends on reaching this repo. Change a convention here first.
+A monthly scheduled task then carries it to each repo active in the last 60
+days, one PR per repo ([`docs/PROPAGATE.md`](docs/PROPAGATE.md)). Each repo's
+`Conventions:` line names the dev-conventions commit it was last brought in
+line with, so a run proposes only what changed since.
 
 **Not adopting agentic-sdlc wholesale.** Chris's plugin assumes a GitHub-issue
 queue, parallel builders and a chief-of-staff main thread. Most of my repos
