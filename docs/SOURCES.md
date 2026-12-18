@@ -36,7 +36,7 @@ the workflow (cloud sessions, phone, CLAUDE.md, skills, hooks, PRs).
 
 | Source | Bears on |
 |---|---|
-| Prompting best practices for the current Claude models, under `docs.anthropic.com` → Build with Claude → Prompt engineering (follow redirects) | §2 plain wording, how `CLAUDE.md` and skills are written |
+| [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) (index: `https://platform.claude.com/docs/llms.txt`) | §2 plain wording, how `CLAUDE.md` and skills are written |
 
 ## Versioned sources
 
