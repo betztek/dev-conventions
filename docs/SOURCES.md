@@ -54,7 +54,6 @@ ones about working with coding agents.
 | Source | Baseline (reviewed) | Read |
 |---|---|---|
 | Claude Code changelog: [raw](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [docs](https://code.claude.com/docs/en/changelog) | 2.1.352 (2026-12-18) | Entries after the baseline that touch cloud sessions, mobile, CLAUDE.md/rules, skills, hooks, permissions, git/PR flow, scheduled tasks |
-| Chris Dowin, [agentic-sdlc](https://github.com/cdowin/agentic-sdlc) (MIT) | `v5.4.0` (`7885eff`, 2026-11-16) | `git log` and diff from the baseline to `main`: new or changed skills, hooks, rules. Ignore its issue-queue and parallel-builder machinery (§11) |
 
 When a review PR merges, its baselines become the new ones.
 
@@ -64,3 +63,6 @@ When a review PR merges, its baselines become the new ones.
   there flow back through wrap-session proposals, not this review. The
   other direction, conventions out to the repos, is
   [`PROPAGATE.md`](PROPAGATE.md), on the 9th.
+- Chris Dowin's [agentic-sdlc](https://github.com/cdowin/agentic-sdlc):
+  archived (last commit 2026-11-29, v5.4.0; checked 2026-12-20). Dropped
+  from the monthly review; see `CONVENTIONS.md` §11.
