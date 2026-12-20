@@ -270,6 +270,13 @@ says so in the commit. A spike that is kept gets rebuilt test-first.
 published standards, manuals or measured results, never from running the code
 and pasting its output.
 
+**When another program is the reference** (a firmware's own parser, a vendor
+tool), its behavior is the source. Snapshot tests ("goldens") are fine there,
+but a regenerate flag like `--update` writes the code's own output into the
+expected results, so a changed golden proves nothing by itself. The PR that
+changes one explains each change from the reference's source or documented
+behavior (file and function, upstream PR, manual section).
+
 ## 7. Sources and safety
 
 - **Never guess** a requirement or an external behavior (control semantics,

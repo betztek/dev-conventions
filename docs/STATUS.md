@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-18
+Updated: 2026-12-20
 
 ## Now
 
@@ -45,6 +45,7 @@ for the other. Out of sync since 2026-12-18: new step 4 (owner doc map) awaits t
 
 ## Done (recent)
 
+- 2026-12-20 Rule for repos whose reference is another program: changed goldens need an explanation from the reference's source (§6, template).
 - 2026-12-18 Private repos: README "For the owner" section links docs to read or review; pending reviews stay in STATUS (owner, 2026-12-18). Template README, `wrap-session` step 4, propagation scope.
 - 2026-12-18 Simon Willison review (owner approved all): rules as context plus judgment, checks at session start, use-it evidence, phone-first PR bodies with folded notes, HTML explainers for complex PRs, different-model reviewer, his blog added to SOURCES.
 - 2026-12-18 Monthly propagation task designed (`docs/PROPAGATE.md`); template's `Conventions:` line carries a baseline sha.

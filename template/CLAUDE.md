@@ -57,6 +57,8 @@ failing checks says so in its message.
   your judgement and say why in the commit.
 - Expected test values come from sources (standards, manuals, measured results),
   never from the code's own output.
+  Goldens regenerated from the code (`--update`) need each change explained from
+  the source in the PR.
 - Never guess a requirement or external behavior. Cite the source or mark it assumed.
 - Owner answers that matter later go into a file, marked `(owner, YYYY-MM-DD)`.
 - Blocked network request: report the domain and reason; ask the owner to allowlist
