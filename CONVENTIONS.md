@@ -47,8 +47,7 @@ go in `CLAUDE.md` or STATUS.
 check commands, misleading spots in the code, decisions that aren't written
 anywhere else, and anything I've had to correct twice. No architecture tours
 or file-layout descriptions; Claude reads the code. Budget: 200 lines
-(Anthropic's guidance; Chris's `context-budget` hook warns at the same
-number). Plain wording, no IMPORTANT or capitals: current models follow a
+(Anthropic's guidance). Plain wording, no IMPORTANT or capitals: current models follow a
 plain line, and emphasis makes them over-apply it. For the same reason, prefer
 context to commands: say what a rule protects and let Claude judge the edge
 cases. A line written as "always" or "never" has to be true every time,
@@ -205,8 +204,8 @@ from this session.
 ## 5. Checks, and where rules live
 
 **Know the check before starting:** an outcome, a "done when", and where
-possible a command that comes back pass or fail (Chris's "oracle" rule). With
-a check, Claude closes the loop itself instead of me being the test suite.
+possible a command that comes back pass or fail. Anthropic's best practices
+name a missing check as the usual reason "done" isn't done. With a check, Claude closes the loop itself instead of me being the test suite.
 When a task has no sensible automated check (a doc edit, a one-line config
 change), say how it will be verified instead. Reports end with evidence: the
 command run and its output, not "tests pass".
@@ -229,7 +228,10 @@ when a mistake would be expensive:
 
 If a `CLAUDE.md` line keeps getting missed, it either belongs in a hook or the
 file is too long. A mistake corrected twice gets fixed at the highest level
-that works, not with another line of prose (Chris's `correct` skill).
+that works, not with another line of prose. The reverse holds too: a hook or
+deny rule that guards a preference rather than a never-ever rule gets
+deleted. Keep the enforced set small; each one misfires now and then and
+needs upkeep (Anthropic best practices, checked 2026-12-20).
 
 **Fresh-eyes review.** For risky diffs, ask for a review by a subagent that
 hasn't seen the conversation, against the spec, and say "skip style": a
@@ -324,17 +326,21 @@ days, one PR per repo ([`docs/PROPAGATE.md`](docs/PROPAGATE.md)). Each repo's
 `Conventions:` line names the dev-conventions commit it was last brought in
 line with, so a run proposes only what changed since.
 
-**Not adopting agentic-sdlc wholesale.** Chris's plugin assumes a GitHub-issue
-queue, parallel builders and a chief-of-staff main thread. Most of my repos
-are one session at a time, with status in a file. Borrowed instead: the check
-before work, the enforcement levels, the `correct` playbook, the context
-budget, and the "Needs you" reply. Its `git-denylist` hook is the first
-candidate to copy (MIT) when I add hooks.
+**agentic-sdlc is archived** (Chris Dowin's plugin; last commit 2026-11-29,
+v5.4.0, archived as of 2026-12-20). Chris's reason: older models needed that
+harness (issue queue, builder/lander protocol, chief-of-staff thread); current
+ones don't (owner, 2026-12-20). I never adopted it wholesale. What I took
+from it (a check before work, enforcement levels, fixing a twice-corrected
+mistake at the highest level, the 200-line budget) is now in Anthropic's own
+best practices, which is the source cited here. The "Needs you" reply is
+about my attention on a phone, not model ability, and stays. Nothing here
+depends on the plugin; don't install it or copy from it.
 
 ## Sources
 
 - Anthropic, [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 - Chris Dowin, [agentic-sdlc](https://github.com/cdowin/agentic-sdlc) v5.4.0
+  (archived; historical only, §11)
 - Simon Willison, [Agentic Engineering Patterns](https://simonwillison.net/guides/agentic-engineering-patterns/)
   and his 2026 posts on PR descriptions, review and testing (reviewed 2026-12-18)
 - My repos' `CLAUDE.md` files as of 2026-12-09

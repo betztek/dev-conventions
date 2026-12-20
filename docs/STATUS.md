@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-18
+Updated: 2026-12-20
 
 ## Now
 
@@ -16,7 +16,7 @@ for the other. Out of sync since 2026-12-18: new step 4 (owner doc map) awaits t
 
 ## Next
 
-- [ ] Hooks for the never-ever rules, in the template (working example to adapt: monarch-config `.claude/hooks/monarch_guard.py` + `tests/test_monarch_guard.py`, a tested `PreToolUse` hook that fails closed): refuse `git push` to `main` and destructive git (adapt agentic-sdlc's `git-denylist.sh`, MIT); refuse a merge unless `ci-ok` is green on the head, once the repo has CI. Each with an allowed and a refused test case. Every refusal message names the allowed alternative (e.g. "open a PR instead"), so the agent corrects course instead of retrying.
+- [ ] Hooks for the never-ever rules, in the template (working example to adapt: monarch-config `.claude/hooks/monarch_guard.py` + `tests/test_monarch_guard.py`, a tested `PreToolUse` hook that fails closed): deny rules (`permissions.deny`) first where a command pattern can express the rule (force push); a hook only where it can't: `git push` to the default branch by any refspec, other destructive git; refuse a merge unless `ci-ok` is green on the head, once the repo has CI. Each with an allowed and a refused test case. Every refusal message names the allowed alternative (e.g. "open a PR instead"), so the agent corrects course instead of retrying.
 - [ ] Add a `CLAUDE.md` for this repo once the conventions settle.
 - [ ] Try the template on the next new repo; fix what doesn't fit.
 - [ ] Repos whose `CLAUDE.md` merges locally (merge, then push the default branch) bypass branch auto-delete: switch them to merging through the PR when each is next active. Three done 2026-12-13 (monarch-config: PR #1 there).
@@ -44,6 +44,8 @@ for the other. Out of sync since 2026-12-18: new step 4 (owner doc map) awaits t
 - Editing the account-level skill from a cloud session: the synced copy on the VM is read back on the next start. Owner pastes an edit prompt into a claude.ai chat instead.
 
 ## Done (recent)
+
+- 2026-12-20 agentic-sdlc archived (Chris: current models don't need that harness). Dropped from SOURCES, §11 rewritten, Chris attributions replaced with Anthropic best practices; hooks plan no longer adapts its `git-denylist.sh`; added "delete hooks that guard preferences" to §5.
 
 - 2026-12-18 Private repos: README "For the owner" section links docs to read or review; pending reviews stay in STATUS (owner, 2026-12-18). Template README, `wrap-session` step 4, propagation scope.
 - 2026-12-18 Simon Willison review (owner approved all): rules as context plus judgment, checks at session start, use-it evidence, phone-first PR bodies with folded notes, HTML explainers for complex PRs, different-model reviewer, his blog added to SOURCES.
