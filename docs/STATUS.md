@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-20
+Updated: 2026-12-21
 
 ## Now
 
@@ -34,7 +34,7 @@ for the other. Out of sync since 2026-12-18: new step 4 (owner doc map) awaits t
 - [ ] Sync the account-level `wrap-session` skill with `skills/wrap-session/SKILL.md` (new step 4, owner doc map; steps renumbered). Paste an edit prompt into a claude.ai chat.
 - [ ] The "Monthly conventions propagation" task stores its own prompt copy: apply step 2d's README change from `docs/PROPAGATE.md` to it (Claude can do this from a session with a yes).
 - [ ] Turn on "Automatically delete head branches" in the two repos that have it off (Settings → General → Pull Requests). Session-start checks in those repos will flag which.
-- [ ] Turn off "Allow squash merging" and "Allow rebase merging" in each repo, this one included (Settings → General → Pull Requests). Session start in the template checks it. Done 2026-12-21 in edgetx-lint and one private repo (checked via the API); still on in this repo.
+- [ ] Turn off "Allow squash merging" and "Allow rebase merging" in each repo, this one included (Settings → General → Pull Requests). Session start in the template checks it. Done 2026-12-21 in this repo, edgetx-lint and one private repo (checked via the API). Other repos: not checked yet; each one's session-start check reports it.
 
 ## Dead ends
 
