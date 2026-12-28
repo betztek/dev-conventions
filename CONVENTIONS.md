@@ -360,10 +360,13 @@ applies only to repos whose tool reads that mailbox.
 - **Find new mail by the missing label** (`-label:toolname-filed`; Gmail
   search writes `/` as `-`), not by `in:inbox`: another tool's mail may be
   archived already.
-- **Archive** an email when it is over 7 days old, has at least one tool
-  label, and has the `/filed` version of every tool label on it. Mail no tool
-  claimed stays in the inbox for me to see. Archived mail stays searchable;
-  tools never delete mail.
+- **Archive** an email when it is over 15 days old, has at least one tool
+  label, and has the `/filed` version of every tool label on it. 15 days gives
+  a weekly tool two runs at each email, so one missed run does no harm.
+  Archived mail stays searchable; tools never delete mail.
+- **Mail no tool claimed** is never archived without my yes. The archive job
+  lists what is over 15 days old and asks. A no is remembered with a sub-label
+  of the asking tool (`toolname/keep`).
 - **One scheduled job archives for all tools.** The others only label. The
   repo that has the job says so in its own files.
 - **Run at least weekly,** so a tool claims its mail before another tool's
