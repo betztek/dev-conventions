@@ -351,8 +351,8 @@ applies only to repos whose tool reads that mailbox.
 
 - **Each tool has one label pair**, named after its repo in lowercase:
   `toolname` on every email it considers its own, and `toolname/filed` as well
-  once it is done with it. An email that still waits for me keeps `toolname`
-  alone.
+  once it is done with it, also when there was nothing to do. An email that
+  still waits for me keeps `toolname` alone.
 - **A tool labels only its own mail** and never touches another tool's labels.
   Two tools can claim the same email. Mail that isn't a tool's gets no label
   from it.
