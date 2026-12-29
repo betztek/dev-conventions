@@ -62,8 +62,8 @@ failing checks says so in its message.
 - Language: Python by default; TypeScript for browser UI and editor plugins; the host's
   language where it dictates one. Stay with what the repo uses. Another choice needs its
   reason in the PR; adding a new language to the repo is the owner's call.
-- Python with CI: a type checker runs in `ci-ok`, strict in a new repo, basic and
-  tightening in an existing one.
+- Python with CI: Pyright runs in `ci-ok`, strict in a new repo, basic in an existing
+  one, with strict per file or folder where it's cheap.
 - Never guess a requirement or external behavior. Cite the source or mark it assumed.
 - Owner answers that matter later go into a file, marked `(owner, YYYY-MM-DD)`.
 - Blocked network request: report the domain and reason; ask the owner to allowlist
