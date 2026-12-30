@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-29
+Updated: 2026-12-30
 
 ## Now
 
@@ -32,7 +32,6 @@ for the other. Out of sync since 2026-12-18: new step 4 (owner doc map) awaits t
 ## Owner
 
 - [ ] Sync the account-level `wrap-session` skill with `skills/wrap-session/SKILL.md` (new step 4, owner doc map; steps renumbered). Paste an edit prompt into a claude.ai chat.
-- [ ] The "Monthly conventions propagation" task stores its own prompt copy: say yes to adding the "Not met yet" check from `docs/PROPAGATE.md` (steps 2d, 2e, 3) before the 2027-01-09 run; Claude does it from a session. (Step 2d's README change is already in it, checked 2026-12-29.)
 - [ ] Turn on "Automatically delete head branches" in the two repos that have it off (Settings → General → Pull Requests). Session-start checks in those repos will flag which.
 - [ ] Turn off "Allow squash merging" and "Allow rebase merging" in each repo, this one included (Settings → General → Pull Requests). Session start in the template checks it. Done 2026-12-21 in this repo, edgetx-lint and one private repo (checked via the API). Other repos: not checked yet; each one's session-start check reports it.
 
@@ -45,7 +44,7 @@ for the other. Out of sync since 2026-12-18: new step 4 (owner doc map) awaits t
 
 ## Done (recent)
 
-- 2026-12-29 §13 names Pyright (strict in new repos, basic in existing ones); propagation flags rules a repo doesn't meet yet.
+- 2026-12-29 §13 names Pyright (strict in new repos, basic in existing ones); propagation flags rules a repo doesn't meet yet; the task's stored prompt matches `docs/PROPAGATE.md` (updated 2026-12-30).
 - 2026-12-20 Rule for repos whose reference is another program: changed goldens need an explanation from the reference's source (§6, template).
 - 2026-12-20 agentic-sdlc archived (Chris: current models don't need that harness). Dropped from SOURCES, §11 rewritten, Chris attributions replaced with Anthropic best practices; hooks plan no longer adapts its `git-denylist.sh`; added "delete hooks that guard preferences" to §5.
 - 2026-12-18 Private repos: README "For the owner" section links docs to read or review; pending reviews stay in STATUS (owner, 2026-12-18). Template README, `wrap-session` step 4, propagation scope.
