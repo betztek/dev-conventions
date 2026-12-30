@@ -222,7 +222,7 @@ when a mistake would be expensive:
 |---|---|---|
 | Design, types | Always | Make the wrong thing impossible to write |
 | Hook / deny rule | Always, locally | Never-ever rules: no push to a protected branch, no destructive git, no reads of secrets, no live-system write without a committed snapshot or backup |
-| CI check (`ci-ok`) | Always, every PR | Tests, lint, generated docs up to date, `CLAUDE.md` budget |
+| CI check (`ci-ok`) | Always, every PR | Tests, lint, types (§13), generated docs up to date, `CLAUDE.md` budget |
 | `CLAUDE.md` / skill | Almost always | Judgment calls, conventions with exceptions |
 | Review | Sampled | Over-testing, bloat, simplicity |
 
@@ -394,8 +394,11 @@ repo, stay with what's there. Pick something else when it clearly fits better,
 such as Rust for a single binary or a measured hot spot, and give the reason in
 the PR. A new language in a repo is the owner's call (owner, 2026-12-28).
 
-**Types.** Python repos with CI run a type checker in `ci-ok`: strict for new
-repos, basic and tightening for existing ones (owner, 2026-12-28).
+**Types.** Python repos with CI run Pyright in `ci-ok`, pinned like any other
+dev dependency: strict mode for new repos, basic for existing ones (owner,
+2026-12-28; Pyright named 2026-12-29). In an existing repo, turn strict on for
+a file or folder when it's cheap. Repo-wide strict isn't a goal there: a
+dependency without type information can cause most of the errors.
 
 ## Sources
 

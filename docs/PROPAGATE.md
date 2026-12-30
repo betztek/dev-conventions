@@ -80,6 +80,12 @@ dev-conventions itself.
         `gh api repos/betztek/<repo> --jq .default_branch`). Never guess.
       - Keep CLAUDE.md under 200 lines.
       - Set the Conventions line to `@ <HEAD short sha>` in the same commit.
+      - Some rules need code, tests or CI to hold (such as a type checker in
+        `ci-ok`). For each one in the diff that applies to this repo, check
+        whether the repo already meets it. If not, don't fix it here: add an
+        open item to docs/STATUS.md under "Next" (the one exception to
+        "never the items") and list it in the PR body under "Not met yet".
+        Moving the baseline doesn't mean the repo complies.
    e. Push and open a PR (not a draft) into the repo's own default branch
       (for a fork too: never a PR to the upstream repo):
       `gh api repos/betztek/<repo>/pulls -f title="Conventions: catch up to
@@ -88,11 +94,12 @@ dev-conventions itself.
       or name letters to drop. The baseline moves to <short sha> either way,
       so dropped items aren't proposed again", plus any questions; then
       lettered proposals (A, B, C), one line each: what changes and the
-      CONVENTIONS.md section or template line it comes from. Anything longer
-      goes in <details><summary>Claude's notes</summary> … </details>.
+      CONVENTIONS.md section or template line it comes from; then "Not met
+      yet", one line per rule from step 2d that still needs code or CI, if
+      any. Anything longer goes in <details><summary>Claude's notes</summary> … </details>.
 3. Finish with one line per repo: PR link, "up to date", "blocked" or
-   "skipped" with the reason, then the count of inactive repos. Write nothing about these repos into
-   dev-conventions.
+   "skipped" with the reason, plus any "not met yet" rules, then the count of
+   inactive repos. Write nothing about these repos into dev-conventions.
 ```
 
 ## When a PR comes in
